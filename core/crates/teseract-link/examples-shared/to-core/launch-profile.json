@@ -1,0 +1,24 @@
+{
+  "head": {
+    "profile": {
+      "class_path": [
+        "/games/lib/a.jar",
+        "/games/lib/b.jar"
+      ],
+      "game_args": [
+        "--version",
+        "26.4.1"
+      ],
+      "game_dir": "/games/one",
+      "java": "/games/java/bin/java",
+      "jvm_args": [
+        "-Xmx4G",
+        "-XstartOnFirstThread"
+      ],
+      "login_args_removed": 0,
+      "main_class": "net.fabricmc.loader.impl.launch.knot.KnotClient",
+      "started_at": 1798074123004
+    },
+    "type": "launch_profile"
+  }
+}

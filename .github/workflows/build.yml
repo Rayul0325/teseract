@@ -1,0 +1,83 @@
+# Checks every change: the core on the three systems, then the mod with its unit tests. No game is started, because these
+# computers have no graphics card.
+#
+# Nothing is cached. Building the mod downloads Minecraft, whose files are not ours to hand on, and everybody who can open a
+# pull request could read a cache. They are gone with the computer that built.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+  # release.yml runs these checks, too.
+  workflow_call:
+
+permissions:
+  contents: read
+cache-mode: none
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  core:
+    name: Core on ${{ matrix.system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-24.04, macos-26, windows-2025]
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Take the compiler that the releases are made with
+        run: |
+          rust=$(sed -n 's/^rust=//p' scripts/build-core.sh)
+          rustup toolchain install "$rust" --profile minimal --no-self-update --component clippy,rustfmt
+          echo "RUSTUP_TOOLCHAIN=$rust" >> "$GITHUB_ENV"
+      - name: Tell the tests where Java 25 is
+        # Without it, those that need it pass over themselves.
+        run: |
+          java=${JAVA_HOME_25_X64:-${JAVA_HOME_25_arm64:?there is no Java 25 here}}
+          echo "TESERACT_JAVA=$java/bin/java" >> "$GITHUB_ENV"
+      - name: Format
+        working-directory: core
+        run: cargo fmt --check
+      - name: Clippy
+        working-directory: core
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Tests
+        working-directory: core
+        run: cargo test --workspace --locked
+
+  mod:
+    name: Mod
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Take the compiler that the releases are made with, and Java 25
+        run: |
+          rust=$(sed -n 's/^rust=//p' scripts/build-core.sh)
+          rustup toolchain install "$rust" --profile minimal --no-self-update
+          echo "RUSTUP_TOOLCHAIN=$rust" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=${JAVA_HOME_25_arm64:?there is no Java 25 here}" >> "$GITHUB_ENV"
+      - name: The pretend core for the tests
+        working-directory: core
+        run: cargo build -p teseract-link --bin teseract-stand-in-core --locked
+      - name: Build and unit tests
+        working-directory: mod/fabric-26.4
+        run: ./gradlew build -x runClientGameTest --no-daemon --console=plain

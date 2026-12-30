@@ -1,0 +1,75 @@
+[package]
+name = "teseract"
+description = "Teseract core program: service, MCP, CLI and local API"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# Everything is in the library, so that tests can look inside. The program only calls it.
+[lib]
+name = "teseract_program"
+
+[[bin]]
+name = "teseract"
+path = "src/main.rs"
+test = false
+doc = false
+
+[dependencies]
+teseract-core.workspace = true
+teseract-timeline.workspace = true
+teseract-store.workspace = true
+teseract-link.workspace = true
+teseract-render.workspace = true
+teseract-import.workspace = true
+teseract-camera-export.workspace = true
+teseract-workers.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+httparse.workspace = true
+base64.workspace = true
+# Only for the two pretend programs below. teseract-store brings it along anyway.
+crc32fast.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tempfile.workspace = true
+# The tests make recordings of other mods with the maker of teseract-import.
+miniz_oxide.workspace = true
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_ProcessStatus"] }
+
+# A test program, never shipped: it stands in for Java and Minecraft, also hidden, and draws recognizable pictures.
+[[bin]]
+name = "teseract-pretend-minecraft"
+path = "pretend/main.rs"
+test = false
+doc = false
+
+# The pretend ffmpeg of teseract-render once more: only programs of this crate can be found from its tests.
+[[bin]]
+name = "teseract-core-pretend-ffmpeg"
+path = "../teseract-render/pretend/main.rs"
+test = false
+doc = false
+
+[lints]
+workspace = true

@@ -1,0 +1,14 @@
+{
+  "head": {
+    "generation": 1234567890123456,
+    "job_id": "00000000-0000-4000-8000-000000000020",
+    "next_frame": 0,
+    "state": "running",
+    "type": "export_state",
+    "without": [
+      "fog",
+      "sky_color",
+      "block:minecraft:grss"
+    ]
+  }
+}

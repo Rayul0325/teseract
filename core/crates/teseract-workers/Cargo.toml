@@ -1,0 +1,41 @@
+[package]
+name = "teseract-workers"
+description = "Teseract background games for AI work"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+teseract-core.workspace = true
+teseract-link.workspace = true
+teseract-store.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+miniz_oxide.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_System_JobObjects",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true
+
+# A test program, never shipped: it stands in for the game.
+[[bin]]
+name = "teseract-pretend-game"
+path = "pretend/main.rs"
+test = false
+
+[lints]
+workspace = true

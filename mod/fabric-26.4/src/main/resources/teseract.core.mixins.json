@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "teseract.core.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CardWaitMixin",
+		"GuiMixin",
+		"LastInput",
+		"RoundMixin"
+	],
+	"injectors": { "defaultRequire": 1 }
+}

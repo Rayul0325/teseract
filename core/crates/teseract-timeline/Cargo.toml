@@ -1,0 +1,23 @@
+[package]
+name = "teseract-timeline"
+description = "Teseract pure rules: camera and time calculation, turns, undo"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+teseract-core.workspace = true
+serde.workspace = true
+# float_roundtrip: a history read back from disk must hold exactly the numbers that were written.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+libm.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

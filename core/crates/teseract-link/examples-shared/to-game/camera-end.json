@@ -1,0 +1,12 @@
+{
+  "head": {
+    "error": {
+      "error": "not_found",
+      "hint": "지금 있는 것을 확인하고(scenes_list) 다시 골라 주세요.",
+      "message": "장면을 찾지 못했어요 (x)."
+    },
+    "range": 2,
+    "type": "camera_end",
+    "watch": 3
+  }
+}

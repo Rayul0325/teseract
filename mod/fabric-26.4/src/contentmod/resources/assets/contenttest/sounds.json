@@ -1,0 +1,12 @@
+{
+	"ding": {
+		"sounds": [
+			"minecraft:random/orb"
+		]
+	},
+	"other_sound": {
+		"sounds": [
+			"minecraft:random/pop"
+		]
+	}
+}

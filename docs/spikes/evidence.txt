@@ -1,0 +1,399 @@
+Lines copied from the runs of 2026-12-24. SPIKE lines are printed by mod/spikes, WATCH lines by watch-mac.sh.
+
+== 1. recording (the test Mac, Vulkan), packets counted when the client handled them; OWN = the player's own actions, captured by us
+SPIKE snapshot: registries+tags 100 ms 284 KB; world 552 packets collect 23 ms encode 8 ms 13749 KB
+SPIKE recorded 240 ticks, 6614 items, file 2326 KB, packet encoding 37 us per tick on the game thread
+SPIKE count ClientboundAddEntityPacket = 6
+SPIKE count ClientboundAddTransientBlockPacket = 1
+SPIKE count ClientboundBlockChangedAckPacket = 4
+SPIKE count ClientboundBlockUpdatePacket = 268
+SPIKE count ClientboundContainerSetSlotPacket = 6
+SPIKE count ClientboundEntityPositionSyncPacket = 81
+SPIKE count ClientboundForgetLevelChunkPacket = 19
+SPIKE count ClientboundLevelChunkWithLightPacket = 30
+SPIKE count ClientboundLightUpdatePacket = 8
+SPIKE count ClientboundRecipeBookAddPacket = 15
+SPIKE count ClientboundRemoveEntitiesPacket = 13
+SPIKE count ClientboundRotateHeadPacket = 189
+SPIKE count ClientboundSectionBlocksUpdatePacket = 311
+SPIKE count ClientboundSetChunkCacheCenterPacket = 1
+SPIKE count ClientboundSetEntityDataPacket = 8
+SPIKE count ClientboundSetEntityDataPacket (own id) = 5
+SPIKE count ClientboundSetEntityMotionPacket = 2870
+SPIKE count ClientboundSetTimePacket = 12
+SPIKE count ClientboundSoundPacket = 9
+SPIKE count ClientboundSystemChatPacket = 4
+SPIKE count ClientboundTakeItemEntityPacket = 4
+SPIKE count ClientboundUpdateAdvancementsPacket = 1
+SPIKE count ClientboundUpdateAttributesPacket = 3
+SPIKE count ClientboundUpdateAttributesPacket (own id) = 4
+SPIKE count OWN ClientboundBlockDestructionPacket = 27
+SPIKE count OWN ClientboundBlockUpdatePacket = 2
+SPIKE count OWN ClientboundLevelEventPacket = 1
+SPIKE count OWN ClientboundSetEquipmentPacket = 4
+SPIKE count OWN ClientboundSoundPacket = 16
+SPIKE count OWN ClientboundSwingAnimationPacket = 10
+SPIKE count Pos = 2066
+SPIKE count PosRot = 132
+SPIKE count Rot = 4
+SPIKE sound own minecraft:block.grass.hit = 1
+SPIKE sound own minecraft:block.grass.step = 13
+SPIKE sound own minecraft:block.stone.break = 1
+SPIKE sound own minecraft:block.stone.hit = 1
+SPIKE sound own minecraft:block.stone.place = 1
+SPIKE sound packet minecraft:entity.arrow.hit = 1
+SPIKE sound packet minecraft:entity.cow_moody.ambient = 1
+SPIKE sound packet minecraft:entity.item.pickup = 4
+SPIKE sound packet minecraft:entity.pig.step = 3
+SPIKE sound packet minecraft:entity.sheep.step = 4
+SPIKE sound scenery minecraft:entity.bee.loop = 3
+SPIKE sound scenery minecraft:ui.toast.in = 3
+SPIKE sound scenery minecraft:ui.toast.out = 2
+SPIKE handled on the network thread: [ClientboundChunkBatchFinishedPacket, ClientboundChunkBatchStartPacket]
+
+== 1. first playback, Vulkan then OpenGL, the test Mac less busy (loading-screen and fade fixes not in yet)
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE begin: registries 200 ms, 552 start packets 307 ms, light 31 ms
+SPIKE begin: registries 0 ms, 552 start packets 48 ms, light 22 ms
+SPIKE played 240 ticks in order: 234 same, 6 different; largest difference 0.2182 blocks, 1.4063 degrees; 100 entities
+SPIKE begin: registries 0 ms, 552 start packets 30 ms, light 10 ms
+SPIKE seek to 130: restart 42 ms, 130 ticks in 52 ms
+SPIKE after jump to 130: same
+SPIKE begin: registries 0 ms, 552 start packets 26 ms, light 7 ms
+SPIKE seek to 50: restart 35 ms, 50 ticks in 17 ms
+SPIKE after jump to 50: same
+SPIKE seek to 200: restart 0 ms, 150 ticks in 52 ms
+SPIKE after jump to 200: same
+SPIKE begin: registries 0 ms, 552 start packets 30 ms, light 7 ms
+SPIKE seek to 130: restart 38 ms, 130 ticks in 43 ms
+SPIKE after jump to 130: same
+SPIKE terrain drawn 16 ms after the jump
+SPIKE terrain drawn 21 ms after the jump
+SPIKE terrain drawn 33 ms after the jump
+SPIKE terrain drawn 53 ms after the jump
+SPIKE begin: registries 0 ms, 552 start packets 26 ms, light 7 ms
+SPIKE seek to 129: restart 34 ms, 129 ticks in 39 ms
+SPIKE seek to 130: restart 0 ms, 1 ticks in 0 ms
+Using graphics backend OpenGL, using drivers: 4.1 Metal - 90.5
+SPIKE begin: registries 195 ms, 552 start packets 297 ms, light 30 ms
+SPIKE begin: registries 0 ms, 552 start packets 46 ms, light 36 ms
+SPIKE played 240 ticks in order: 234 same, 6 different; largest difference 0.2182 blocks, 1.4063 degrees; 100 entities
+SPIKE begin: registries 0 ms, 552 start packets 33 ms, light 9 ms
+SPIKE seek to 130: restart 43 ms, 130 ticks in 51 ms
+SPIKE after jump to 130: same
+SPIKE begin: registries 0 ms, 552 start packets 27 ms, light 7 ms
+SPIKE seek to 50: restart 35 ms, 50 ticks in 18 ms
+SPIKE after jump to 50: same
+SPIKE seek to 200: restart 0 ms, 150 ticks in 49 ms
+SPIKE after jump to 200: same
+SPIKE begin: registries 0 ms, 552 start packets 24 ms, light 15 ms
+SPIKE seek to 130: restart 40 ms, 130 ticks in 39 ms
+SPIKE after jump to 130: same
+SPIKE terrain drawn 14 ms after the jump
+SPIKE terrain drawn 23 ms after the jump
+SPIKE terrain drawn 34 ms after the jump
+SPIKE terrain drawn 42 ms after the jump
+SPIKE terrain drawn 70 ms after the jump
+SPIKE terrain drawn 84 ms after the jump
+SPIKE terrain drawn 103 ms after the jump
+SPIKE terrain drawn 138 ms after the jump
+SPIKE begin: registries 0 ms, 552 start packets 27 ms, light 7 ms
+SPIKE seek to 129: restart 35 ms, 129 ticks in 39 ms
+SPIKE seek to 130: restart 0 ms, 1 ticks in 0 ms
+
+== 1. playback of that recording, Vulkan then OpenGL (the test Mac, busy)
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE begin: registries 462 ms, 552 start packets 654 ms, light 50 ms
+SPIKE replay world open: single player server=null connection=embedded
+SPIKE begin: registries 1 ms, 552 start packets 151 ms, light 49 ms
+SPIKE camera replay-50: at 3.2685 73.1152 -22.1407 turn 12.0000 10.0000 fov 70.0000 eye 1.6200 entity y 71.4952 oldY 71.7967 time 219
+SPIKE camera replay-130: at 2.9568 72.6200 -19.9365 turn -1.5000 45.0000 fov 70.0000 eye 1.6200 entity y 71.0000 oldY 71.0000 time 299
+SPIKE played 240 ticks in order: 234 same, 6 different; largest difference 0.2182 blocks, 1.4063 degrees; 100 entities
+SPIKE   tick 1: item#263 off 0.1581 blocks 0.1028 deg pig#372 off 0.0918 blocks 0.0000 deg bee#376 off 0.2182 blocks 1.2500 deg
+SPIKE   tick 2: item#263 off 0.1581 blocks 0.1028 deg pig#372 off 0.0459 blocks 0.0000 deg bee#376 off 0.1104 blocks 1.4063 deg
+SPIKE   tick 3: item#263 off 0.1581 blocks 0.1028 deg
+SPIKE   tick 4: item#263 off 0.1581 blocks 0.1028 deg
+SPIKE   tick 81: light
+SPIKE   tick 161: light
+SPIKE not given to the viewer: {ClientboundUpdateAdvancementsPacket=1, ClientboundBlockChangedAckPacket=4, ClientboundRecipeBookAddPacket=15, ClientboundContainerSetSlotPacket=6}
+SPIKE camera replay-240: at 3.2417 72.6200 -9.0530 turn -1.5000 -40.0000 fov 80.5000 eye 1.6200 entity y 71.0000 oldY 71.0000 time 409
+SPIKE begin: registries 0 ms, 552 start packets 49 ms, light 24 ms
+SPIKE seek to 130: restart 75 ms, 130 ticks in 113 ms
+SPIKE after jump to 130: same
+SPIKE begin: registries 0 ms, 552 start packets 67 ms, light 48 ms
+SPIKE seek to 50: restart 116 ms, 50 ticks in 155 ms
+SPIKE after jump to 50: same
+SPIKE seek to 200: restart 0 ms, 150 ticks in 352 ms
+SPIKE after jump to 200: same
+SPIKE begin: registries 0 ms, 552 start packets 102 ms, light 17 ms
+SPIKE seek to 130: restart 120 ms, 130 ticks in 182 ms
+SPIKE after jump to 130: same
+SPIKE terrain complete 272 ms after the jump
+SPIKE begin: registries 0 ms, 552 start packets 144 ms, light 8 ms
+SPIKE seek to 129: restart 154 ms, 129 ticks in 155 ms
+SPIKE seek to 130: restart 0 ms, 1 ticks in 0 ms
+SPIKE camera jump-130: at 2.9568 72.6200 -19.9365 turn -1.5000 45.0000 fov 70.0000 eye 1.6200 entity y 71.0000 oldY 71.0000 time 299
+Using graphics backend OpenGL, using drivers: 4.1 Metal - 90.5
+SPIKE begin: registries 989 ms, 552 start packets 1005 ms, light 122 ms
+SPIKE replay world open: single player server=null connection=embedded
+SPIKE begin: registries 2 ms, 552 start packets 115 ms, light 90 ms
+SPIKE camera replay-50: at 3.2685 73.1152 -22.1407 turn 12.0000 10.0000 fov 70.0000 eye 1.6200 entity y 71.4952 oldY 71.7967 time 219
+SPIKE camera replay-130: at 2.9568 72.6200 -19.9365 turn -1.5000 45.0000 fov 70.0000 eye 1.6200 entity y 71.0000 oldY 71.0000 time 299
+SPIKE played 240 ticks in order: 234 same, 6 different; largest difference 0.2182 blocks, 1.4063 degrees; 100 entities
+SPIKE   tick 1: item#263 off 0.1581 blocks 0.1028 deg pig#372 off 0.0918 blocks 0.0000 deg bee#376 off 0.2182 blocks 1.2500 deg
+SPIKE   tick 2: item#263 off 0.1581 blocks 0.1028 deg pig#372 off 0.0459 blocks 0.0000 deg bee#376 off 0.1104 blocks 1.4063 deg
+SPIKE   tick 3: item#263 off 0.1581 blocks 0.1028 deg
+SPIKE   tick 4: item#263 off 0.1581 blocks 0.1028 deg
+SPIKE   tick 81: light
+SPIKE   tick 161: light
+SPIKE not given to the viewer: {ClientboundUpdateAdvancementsPacket=1, ClientboundBlockChangedAckPacket=4, ClientboundRecipeBookAddPacket=15, ClientboundContainerSetSlotPacket=6}
+SPIKE camera replay-240: at 3.2417 72.6200 -9.0530 turn -1.5000 -40.0000 fov 80.5000 eye 1.6200 entity y 71.0000 oldY 71.0000 time 409
+SPIKE begin: registries 0 ms, 552 start packets 218 ms, light 56 ms
+SPIKE seek to 130: restart 276 ms, 130 ticks in 103 ms
+SPIKE after jump to 130: same
+SPIKE begin: registries 0 ms, 552 start packets 355 ms, light 57 ms
+SPIKE seek to 50: restart 413 ms, 50 ticks in 155 ms
+SPIKE after jump to 50: same
+SPIKE seek to 200: restart 0 ms, 150 ticks in 161 ms
+SPIKE after jump to 200: same
+SPIKE begin: registries 0 ms, 552 start packets 98 ms, light 7 ms
+SPIKE seek to 130: restart 107 ms, 130 ticks in 150 ms
+SPIKE after jump to 130: same
+SPIKE terrain complete 878 ms after the jump
+SPIKE begin: registries 3 ms, 552 start packets 141 ms, light 23 ms
+SPIKE seek to 129: restart 169 ms, 129 ticks in 94 ms
+SPIKE seek to 130: restart 0 ms, 1 ticks in 0 ms
+SPIKE camera jump-130: at 2.9568 72.6200 -19.9365 turn -1.5000 45.0000 fov 70.0000 eye 1.6200 entity y 71.0000 oldY 71.0000 time 299
+
+== 1. recording that changes dimension (the test Mac, Vulkan)
+SPIKE recorded 240 ticks, 5339 items, file 3443 KB, packet encoding 55 us per tick on the game thread
+SPIKE count ClientboundRespawnPacket = 1
+SPIKE count OWN re-added after changing dimension = 1
+SPIKE played 240 ticks in order: 139 same, 101 different; largest difference 0.0587 blocks, 1.3631 degrees; 2 entities
+SPIKE after jump to 130: same
+SPIKE after jump to 50: same
+SPIKE after jump to 200: light
+SPIKE after jump to 130: same
+
+== 2. hidden window on the test Mac (each line pair: shadermods = Iris installed but off, shader = Complementary Reimagined on)
+== vulkan shadermods cocoa
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+Created window using SDL video driver: cocoa
+SPIKE frames: median 0.5859 ms, slowest 1% 2.7030 ms
+SPIKE window: driver=cocoa hidden=true keyboardFocus=false mouseFocus=false mouseGrabbed=false
+== vulkan shadermods offscreen
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+Created window using SDL video driver: offscreen
+java.lang.NullPointerException: Cannot invoke "ca.weblite.objc.Proxy.sendInt(String, Object[])" because "windowsMenu" is null
+== vulkan shader cocoa
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+Created window using SDL video driver: cocoa
+SPIKE frames: median 6.1585 ms, slowest 1% 8.9822 ms
+SPIKE window: driver=cocoa hidden=true keyboardFocus=false mouseFocus=false mouseGrabbed=false
+== vulkan shader offscreen
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+Created window using SDL video driver: offscreen
+java.lang.NullPointerException: Cannot invoke "ca.weblite.objc.Proxy.sendInt(String, Object[])" because "windowsMenu" is null
+== opengl shadermods cocoa
+Using graphics backend OpenGL, using drivers: 4.1 Metal - 90.5
+Created window using SDL video driver: cocoa
+SPIKE frames: median 1.1440 ms, slowest 1% 5.1203 ms
+SPIKE window: driver=cocoa hidden=true keyboardFocus=false mouseFocus=false mouseGrabbed=false
+== opengl shadermods offscreen
+com.mojang.renderpearl.api.device.BackendCreationException: OpenGL is not supported: Could not initialize OpenGL / GLES library
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+Created window using SDL video driver: offscreen
+java.lang.NullPointerException: Cannot invoke "ca.weblite.objc.Proxy.sendInt(String, Object[])" because "windowsMenu" is null
+== opengl shader cocoa
+Using graphics backend OpenGL, using drivers: 4.1 Metal - 90.5
+Created window using SDL video driver: cocoa
+SPIKE frames: median 5.8344 ms, slowest 1% 10.3105 ms
+SPIKE window: driver=cocoa hidden=true keyboardFocus=false mouseFocus=false mouseGrabbed=false
+== opengl shader offscreen
+com.mojang.renderpearl.api.device.BackendCreationException: OpenGL is not supported: Could not initialize OpenGL / GLES library
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+Created window using SDL video driver: offscreen
+java.lang.NullPointerException: Cannot invoke "ca.weblite.objc.Proxy.sendInt(String, Object[])" because "windowsMenu" is null
+WATCH front=Safari javaWindowsOnScreen=0 javaWindowsAtAll=0 : 388 samples
+WATCH front=Safari javaWindowsOnScreen=0 javaWindowsAtAll=1 : 248 samples
+WATCH front=Safari javaWindowsOnScreen=0 javaWindowsAtAll=4 : 4 samples
+WATCH front=Safari javaWindowsOnScreen=0 javaWindowsAtAll=3 : 224 samples
+
+== 2. hidden window and SDL offscreen on the test Mac after skipping the Mac menu call, Vulkan, shader on
+Created window using SDL video driver: cocoa
+SPIKE frames: median 6.6531 ms, slowest 1% 11.1688 ms
+SPIKE window: driver=cocoa hidden=true keyboardFocus=false mouseFocus=false mouseGrabbed=false
+Created window using SDL video driver: offscreen
+SPIKE frames: median 6.7251 ms, slowest 1% 10.4026 ms
+SPIKE window: driver=offscreen hidden=true keyboardFocus=false mouseFocus=false mouseGrabbed=false
+
+== 2, 3, 5. the test Windows computer, no window at all
+Using graphics backend Vulkan, using drivers: 1.4.341 NVIDIA 610.88
+Using graphics device: NVIDIA GeForce RTX 5080 (NVIDIA)
+Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_external_memory_win32 (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_AMD_buffer_marker (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_external_semaphore_win32 (D), VK_EXT_debug_utils (I)
+Created window using SDL video driver: offscreen
+OpenAL initialized on device OpenAL Soft on Realtek Digital Output(Realtek High Definition Audio)
+SPIKE frames: median 0.1556 ms, slowest 1% 0.3086 ms
+SPIKE window: driver=offscreen hidden=true keyboardFocus=false mouseFocus=false mouseGrabbed=false
+== shader
+Using graphics backend Vulkan, using drivers: 1.4.341 NVIDIA 610.88
+Using graphics device: NVIDIA GeForce RTX 5080 (NVIDIA)
+Using graphics device extensions: VK_KHR_pipeline_library (D), VK_KHR_external_memory_win32 (D), VK_KHR_external_semaphore_win32 (D), VK_KHR_compute_shader_derivatives (D), VK_EXT_shader_subgroup_partitioned (D), VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_NV_compute_shader_derivatives (D), VK_EXT_multi_draw (D), VK_AMD_buffer_marker (D), VK_EXT_vertex_attribute_divisor (D), VK_EXT_graphics_pipe
+Created window using SDL video driver: offscreen
+OpenAL initialized on device OpenAL Soft on Realtek Digital Output(Realtek High Definition Audio)
+SPIKE frames: median 1.0942 ms, slowest 1% 1.7759 ms
+SPIKE window: driver=offscreen hidden=true keyboardFocus=false mouseFocus=false mouseGrabbed=false
+== export
+Using graphics backend Vulkan, using drivers: 1.4.341 NVIDIA 610.88
+Using graphics device: NVIDIA GeForce RTX 5080 (NVIDIA)
+Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_external_memory_win32 (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_AMD_buffer_marker (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_external_semaphore_win32 (D), VK_EXT_debug_utils (I)
+Created window using SDL video driver: offscreen
+OpenAL initialized on device OpenAL Soft
+SPIKE export 300 frames 1920x1080 in 1.0074 s = 297.7887 fps, 298 delivered, copy 0.9150 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.1416 ms of work per frame
+== export shader
+Using graphics backend Vulkan, using drivers: 1.4.341 NVIDIA 610.88
+Using graphics device: NVIDIA GeForce RTX 5080 (NVIDIA)
+Using graphics device extensions: VK_KHR_pipeline_library (D), VK_KHR_external_memory_win32 (D), VK_KHR_external_semaphore_win32 (D), VK_EXT_shader_subgroup_partitioned (D), VK_KHR_compute_shader_derivatives (D), VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_NV_compute_shader_derivatives (D), VK_EXT_multi_draw (D), VK_AMD_buffer_marker (D), VK_EXT_vertex_attribute_divisor (D), VK_EXT_graphics_pipe
+Created window using SDL video driver: offscreen
+OpenAL initialized on device OpenAL Soft
+SPIKE export 300 frames 1920x1080 in 1.8368 s = 163.3258 fps, 298 delivered, copy 0.9109 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.0906 ms of work per frame
+== replay
+SPIKE process info: arguments visible=false commandLine visible=false
+Using graphics backend Vulkan, using drivers: 1.4.341 NVIDIA 610.88
+Using graphics device: NVIDIA GeForce RTX 5080 (NVIDIA)
+Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_external_memory_win32 (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_AMD_buffer_marker (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_external_semaphore_win32 (D), VK_EXT_debug_utils (I)
+Created window using SDL video driver: offscreen
+OpenAL initialized on device OpenAL Soft on Realtek Digital Output(Realtek High Definition Audio)
+SPIKE played 240 ticks in order: 234 same, 6 different; largest difference 0.2182 blocks, 1.4063 degrees; 100 entities
+SPIKE after jump to 130: same
+SPIKE after jump to 50: same
+SPIKE after jump to 200: same
+SPIKE after jump to 130: same
+== frames
+shm  60/s     sender busy per picture: median 0.84 ms, slowest 1% 3.25 ms
+shm  60/s       60.1 pictures/s, sent-to-copied median 1.57 ms, slowest 1% 4.34 ms, wrong or torn 0
+shm  flat out sender busy per picture: median 0.58 ms, slowest 1% 3.28 ms
+shm  flat out 1505.4 pictures/s, sent-to-copied median 1.77 ms, slowest 1% 6.43 ms, wrong or torn 0
+tcp  60/s     sender busy per picture: median 2.57 ms, slowest 1% 23.32 ms
+tcp  60/s       60.1 pictures/s, sent-to-copied median 2.56 ms, slowest 1% 23.40 ms, wrong or torn 0
+tcp  flat out sender busy per picture: median 1.86 ms, slowest 1% 22.77 ms
+tcp  flat out  388.5 pictures/s, sent-to-copied median 1.86 ms, slowest 1% 22.74 ms, wrong or torn 0
+unix 60/s     sender busy per picture: median 1.55 ms, slowest 1% 3.37 ms
+unix 60/s       60.1 pictures/s, sent-to-copied median 1.55 ms, slowest 1% 3.37 ms, wrong or torn 0
+unix flat out sender busy per picture: median 0.65 ms, slowest 1% 1.69 ms
+unix flat out 1351.3 pictures/s, sent-to-copied median 0.65 ms, slowest 1% 1.69 ms, wrong or torn 0
+
+== 3. where the marked sounds landed (offset from the first sample of the frame)
+hat length 2724 first loud sample 0
+exp-fast 240000 samples | frame 60: offset +0 samples (match 1.00) L 1679 R 1552 | frame 121: offset +0 samples (match 1.00) L 1708 R 1 | frame 200: offset +0 samples (match 1.00) L 30 R 1708 | vs fast: identical
+exp-slow 240000 samples | frame 60: offset +0 samples (match 1.00) L 1679 R 1552 | frame 121: offset +0 samples (match 1.00) L 1708 R 1 | frame 200: offset +0 samples (match 1.00) L 15 R 1708 | vs fast: max diff 4596, differing samples 27.8%
+exp-lim 240000 samples | frame 60: offset +48 samples (match 1.00) L 1679 R 1552 | frame 121: offset +48 samples (match 1.00) L 1708 R 1 | frame 200: offset +48 samples (match 0.98) L 116 R 1729 | vs fast: max diff 20142, differing samples 77.2%
+exp-gl 240000 samples | frame 60: offset +0 samples (match 1.00) L 1679 R 1552 | frame 121: offset +0 samples (match 1.00) L 1708 R 1 | frame 200: offset +0 samples (match 1.00) L 31 R 1706 | vs fast: max diff 4596, differing samples 26.0%
+exp-shader 240000 samples | frame 60: offset +0 samples (match 1.00) L 1679 R 1552 | frame 121: offset +0 samples (match 1.00) L 1708 R 1 | frame 200: offset +0 samples (match 1.00) L 30 R 1708 | vs fast: max diff 4601, differing samples 1.0%
+win 240000 samples | frame 60: offset +0 samples (match 1.00) L 1679 R 1552 | frame 121: offset +0 samples (match 1.00) L 1708 R 1 | frame 200: offset +0 samples (match 1.00) L 1 R 1707 | vs fast: max diff 4596, differing samples 29.1%
+
+== 3, 5. frame-by-frame drawing with sound on the test Mac
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE mode=export hidden=true 1920x1080
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE export 300 frames 1920x1080 in 1.2924 s = 232.1341 fps, 297 delivered, copy 0.3562 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.3154 ms of work per frame
+SPIKE mode=export hidden=true 1920x1080
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE export 300 frames 1920x1080 in 16.8789 s = 17.7737 fps, 298 delivered, copy 0.6713 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.7821 ms of work per frame
+SPIKE mode=export hidden=true 1920x1080
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE export 300 frames 1920x1080 in 1.3265 s = 226.1597 fps, 298 delivered, copy 0.2931 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.5602 ms of work per frame
+SPIKE mode=export hidden=true 1920x1080
+Using graphics backend OpenGL, using drivers: 4.1 Metal - 90.5
+SPIKE export 300 frames 1920x1080 in 1.4628 s = 205.0811 fps, 298 delivered, copy 0.6895 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.2249 ms of work per frame
+SPIKE mode=export hidden=true 1920x1080
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE export 300 frames 1920x1080 in 2.7173 s = 110.4023 fps, 297 delivered, copy 0.3082 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.2129 ms of work per frame
+SPIKE mode=export hidden=true 1920x1080
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE export 300 frames 1920x1080 in 1.0083 s = 297.5236 fps, 0 delivered, copy 0.0000 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.1785 ms of work per frame
+SPIKE mode=export hidden=true 1920x1080
+Using graphics backend OpenGL, using drivers: 4.1 Metal - 90.5
+SPIKE export 300 frames 1920x1080 in 1.2672 s = 236.7347 fps, 0 delivered, copy 0.0000 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.2578 ms of work per frame
+
+== 4. two games at once on the test Mac, then memory steps for the second one
+SPIKE played 240 ticks in order: 234 same, 6 different; largest difference 0.2182 blocks, 1.4063 degrees; 100 entities
+SPIKE after jump to 130: same
+SPIKE after jump to 50: same
+SPIKE after jump to 200: same
+SPIKE after jump to 130: same
+game exit 0
+first game still running
+first game exit 0
+LADDER low-2G heap=2G vulkan exit=0 SPIKE export 300 frames 1920x1080 in 1.2999 s = 230.7870 fps rss=1185MB peak=2986MB heapAfterGC=315M gcs=48 
+LADDER low-1G heap=1G vulkan exit=0 SPIKE export 300 frames 1920x1080 in 1.2231 s = 245.2878 fps rss=1214MB peak=2943MB heapAfterGC=346M gcs=68 
+LADDER low-768M heap=768M vulkan exit=0 SPIKE export 300 frames 1920x1080 in 1.1927 s = 251.5234 fps rss=1229MB peak=2909MB heapAfterGC=344M gcs=59 
+LADDER low-640M heap=640M vulkan exit=0 SPIKE export 300 frames 1920x1080 in 1.2449 s = 240.9870 fps rss=1209MB peak=2960MB heapAfterGC=324M gcs=57 
+LADDER low-512M heap=512M vulkan exit=0 SPIKE export 300 frames 1920x1080 in 1.3250 s = 226.4157 fps rss=1204MB peak=2951MB heapAfterGC=314M gcs=74 
+LADDER low-384M heap=384M vulkan exit=0 SPIKE export 300 frames 1920x1080 in 1.3590 s = 220.7503 fps rss=1089MB peak=2904MB heapAfterGC=336M gcs=84 
+LADDER low-gl-768M heap=768M opengl exit=0 SPIKE export 300 frames 1920x1080 in 1.5141 s = 198.1345 fps rss=1230MB peak=1684MB heapAfterGC=342M gcs=58 
+LADDER low-gl-2G heap=2G opengl exit=0 SPIKE export 300 frames 1920x1080 in 1.4993 s = 200.0942 fps rss=1310MB peak=1770MB heapAfterGC=331M gcs=52 
+
+== 4. shader pack on, 1920x1080 (the test Mac)
+== sh-a vulkan 1G
+SPIKE export 300 frames 1920x1080 in 2.8070 s = 106.8769 fps, 297 delivered, copy 0.3150 ms each
+          2058436608  maximum resident set size
+          3329772616  peak memory footprint
+== sh-b vulkan 1G slow
+SPIKE export 300 frames 1920x1080 in 12.0774 s = 24.8398 fps, 298 delivered, copy 0.5328 ms each
+          2118713344  maximum resident set size
+          3360181320  peak memory footprint
+== sh-c vulkan 512M
+SPIKE export 300 frames 1920x1080 in 2.7971 s = 107.2533 fps, 297 delivered, copy 0.3131 ms each
+          1830240256  maximum resident set size
+          3252063304  peak memory footprint
+== sh-d opengl 1G
+SPIKE export 300 frames 1920x1080 in 3.5259 s = 85.0841 fps, 298 delivered, copy 1.1777 ms each
+          1720025088  maximum resident set size
+          2415512648  peak memory footprint
+
+== 4. second game on the test Windows computer
+SPIKE played 240 ticks in order: 234 same, 6 different; largest difference 0.2182 bloc
+SPIKE after jump to 130: same
+SPIKE after jump to 50: same
+SPIKE after jump to 200: same
+SPIKE after jump to 130: same
+first game state: Running
+first game state after: Completed
+SECOND win-low heap=2G peak working set 1256 MB, peak private 2387 MB
+SECOND win-low heap=1G peak working set 1072 MB, peak private 1456 MB
+SECOND win-low heap=512M peak working set 1059 MB, peak private 1369 MB
+SECOND win-exs heap=1G peak working set 2020 MB, peak private 4050 MB
+
+== last check from a clean build (the test Mac): new recording + playback in Vulkan, export with shader in OpenGL
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE recorded 240 ticks, 8031 items, file 2497 KB, packet encoding 37 us per tick on the game thread
+Using graphics backend Vulkan, using drivers: 1.2.350 MoltenVK 1.4.2
+SPIKE played 240 ticks in order: 230 same, 10 different; largest difference 0.0102 blocks, 1.4053 degrees; 95 entities
+SPIKE   tick 1: sheep#347 off 0.0102 blocks 0.7813 deg
+SPIKE   tick 2: sheep#347 off 0.0051 blocks 0.3906 deg
+SPIKE   tick 82: light
+SPIKE   tick 160: item#291 off 0.0031 blocks 0.0000 deg
+SPIKE   tick 162: light
+SPIKE   tick 196: item#291 off 0.0029 blocks 0.0000 deg
+SPIKE   tick 200: item#291 off 0.0017 blocks 0.0000 deg
+SPIKE   tick 201: item#291 off 0.0010 blocks 0.0000 deg
+SPIKE   tick 202: item#291 off 0.0010 blocks 0.0000 deg
+SPIKE   tick 203: item#291 off 0.0010 blocks 0.0000 deg
+SPIKE after jump to 130: same
+SPIKE after jump to 50: same
+SPIKE after jump to 200: item#291 off 0.0017 blocks 0.0000 deg
+SPIKE after jump to 130: same
+SPIKE terrain complete 89 ms after the jump
+Using graphics backend OpenGL, using drivers: 4.1 Metal - 90.5
+SPIKE export 300 frames 1920x1080 in 3.1639 s = 94.8209 fps, 298 delivered, copy 1.0590 ms each
+SPIKE sound 240000 samples = 5.0000 s, 0.1093 ms of work per frame

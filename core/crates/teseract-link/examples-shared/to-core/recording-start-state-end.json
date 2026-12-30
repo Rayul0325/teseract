@@ -1,0 +1,11 @@
+{
+  "body": "0405",
+  "head": {
+    "event": "start_state",
+    "more": false,
+    "recording_id": "00000000-0000-4000-8000-000000000001",
+    "seq": 2,
+    "tick": 0,
+    "type": "recording"
+  }
+}

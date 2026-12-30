@@ -1,0 +1,14 @@
+{
+  "head": {
+    "action": "update_mod",
+    "core_version": "0.9.0",
+    "error": {
+      "error": "unsupported",
+      "hint": "모드 파일을 새것으로 바꾸고 게임을 다시 켜 주세요.",
+      "message": "이 게임의 Teseract 모드(0.1.0)가 지금 도는 Teseract(0.9.0)와 말이 통하지 않을 만큼 옛것이에요."
+    },
+    "protocol_max": 4,
+    "protocol_min": 3,
+    "type": "refused"
+  }
+}

@@ -1,0 +1,38 @@
+[package]
+name = "teseract-render"
+description = "Teseract video: export jobs, ffmpeg, sound"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+teseract-core.workspace = true
+teseract-timeline.workspace = true
+teseract-store.workspace = true
+teseract-link.workspace = true
+serde.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+sha2.workspace = true
+crc32fast.workspace = true
+fs4.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_System_Diagnostics_ToolHelp"] }
+
+# A test program, never shipped: it takes the place of ffmpeg, so that the tests run on every computer and can
+# make it fail when they want.
+[[bin]]
+name = "teseract-pretend-ffmpeg"
+path = "pretend/main.rs"
+test = false
+
+[lints]
+workspace = true

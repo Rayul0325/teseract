@@ -1,0 +1,43 @@
+[package]
+name = "teseract-link"
+description = "Teseract link: how the core and the game talk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+teseract-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true
+
+# A test program, never shipped: the mod's tests start it instead of the real core.
+[[bin]]
+name = "teseract-stand-in-core"
+path = "stand-in/main.rs"
+test = false
+
+[lints]
+workspace = true

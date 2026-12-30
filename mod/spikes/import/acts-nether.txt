@@ -1,0 +1,26 @@
+# Another dimension and back, a broken block, a death.
+gamerule doImmediateRespawn true
+gamerule immediate_respawn true
+execute in minecraft:the_nether run forceload add -16 -16 16 16
+wait 4
+execute in minecraft:the_nether run fill -4 98 -4 4 105 4 minecraft:air
+execute in minecraft:the_nether run fill -4 99 -4 4 99 4 minecraft:glowstone
+execute in minecraft:the_nether run summon minecraft:piglin 2 100 3 {NoAI:1b,IsImmuneToZombification:1b}
+wait 14
+setblock -6 101 6 minecraft:air destroy
+setblock 1 100 2 minecraft:gold_block
+wait 1
+execute in minecraft:the_nether run tp Tester 0 100 -3 0 10
+wait 4
+execute in minecraft:the_nether run tp Tester 1 100 -2 20 10
+execute in minecraft:the_nether run setblock 0 100 3 minecraft:soul_sand
+wait 3
+execute in minecraft:overworld run tp Tester 0 100 -8 0 10
+wait 4
+gamemode survival Tester
+kill Tester
+wait 5
+gamemode creative Tester
+tp Tester 2 100 -6 10 10
+wait 3
+say The end

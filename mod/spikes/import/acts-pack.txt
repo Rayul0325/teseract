@@ -1,0 +1,5 @@
+wait 22
+setblock 1 100 2 minecraft:stone_bricks
+wait 2
+tp Tester 2 100 -5 0 0
+say The end

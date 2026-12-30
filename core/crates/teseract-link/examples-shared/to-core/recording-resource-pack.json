@@ -1,0 +1,11 @@
+{
+  "head": {
+    "event": "resource_pack",
+    "recording_id": "00000000-0000-4000-8000-000000000001",
+    "seq": 6,
+    "sha256": "abababababababababababababababababababababababababababababababab",
+    "size": 3,
+    "tick": 0,
+    "type": "recording"
+  }
+}

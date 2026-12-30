@@ -1,0 +1,19 @@
+{
+	"required": false,
+	"package": "teseract.land.mixin",
+	"plugin": "teseract.land.LandMixins",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"BlockEntityMixin",
+		"CompilerMixin",
+		"ExtractorMixin",
+		"FogTypeMixin",
+		"LightMixin",
+		"RegionMixin",
+		"SectionCopyMixin",
+		"SodiumCopyMixin",
+		"SodiumMeshMixin",
+		"SodiumSliceMixin"
+	],
+	"injectors": { "defaultRequire": 0 }
+}

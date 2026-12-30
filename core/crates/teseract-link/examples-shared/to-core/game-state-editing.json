@@ -1,0 +1,10 @@
+{
+  "head": {
+    "language": "ko_kr",
+    "open_recording": "00000000-0000-4000-8000-000000000001",
+    "open_scene": "00000000-0000-4000-8000-000000000010",
+    "place": "replay",
+    "type": "game_state",
+    "used_ms_ago": 0
+  }
+}

@@ -1,0 +1,16 @@
+{
+	"required": false,
+	"package": "teseract.export.mixin",
+	"plugin": "teseract.export.ExportMixins",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"BlitInvoker",
+		"FramerateLimitMixin",
+		"MinecraftMixin",
+		"RendererAccess",
+		"SodiumRotateMixin",
+		"SoundEngineMixin",
+		"WindowMixin"
+	],
+	"injectors": { "defaultRequire": 0 }
+}

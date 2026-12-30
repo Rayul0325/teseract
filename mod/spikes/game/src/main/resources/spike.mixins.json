@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "spike.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ClientLevelMixin", "ConnectionMixin", "FrontendGpuDeviceMixin", "LibraryMixin", "LocalPlayerMixin", "LocalPlayerScopeMixin", "MacosUtilMixin", "MinecraftAccess", "MinecraftMixin",
+		"MouseHandlerMixin", "PacketQueueMixin", "PlayerInfoPacketAccess", "RemotePlayerMixin", "RenderSystemMixin", "ServerEntityAccess", "SoundBufferLibraryMixin", "SoundEngineAccess",
+		"SoundEngineMixin", "SoundInstanceAccess", "SoundManagerAccess", "TimerMixin", "WindowMixin"
+	],
+	"injectors": { "defaultRequire": 1 }
+}

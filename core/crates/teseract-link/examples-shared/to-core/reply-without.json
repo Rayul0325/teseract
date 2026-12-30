@@ -1,0 +1,13 @@
+{
+  "head": {
+    "id": 12,
+    "result": {
+      "without": [
+        "fog",
+        "sky_color",
+        "block:minecraft:grss"
+      ]
+    },
+    "type": "reply"
+  }
+}

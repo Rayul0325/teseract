@@ -1,0 +1,37 @@
+# The scene that every version can build. Around x 0, z 0, on a floor at y 100.
+gamerule doDaylightCycle false
+gamerule doWeatherCycle false
+gamerule doMobSpawning false
+gamerule advance_time false
+gamerule advance_weather false
+gamerule spawn_mobs false
+time set noon
+forceload add -32 -32 32 32
+wait 8
+fill -14 100 -14 14 108 14 minecraft:air
+fill -14 99 -14 14 99 14 minecraft:grass_block
+fill -8 100 10 8 104 10 minecraft:stone_bricks
+setblock -7 101 9 minecraft:wall_torch[facing=north]
+setblock 7 101 9 minecraft:redstone_lamp
+fill -6 100 6 -4 102 8 minecraft:oak_log
+setblock -5 103 7 minecraft:oak_leaves[persistent=true]
+fill 3 100 6 6 100 8 minecraft:water
+fill 2 100 5 7 100 5 minecraft:glass
+setblock 0 100 8 minecraft:chest[facing=north]
+setblock -2 100 8 minecraft:red_bed[facing=south,part=foot]
+setblock -2 100 9 minecraft:red_bed[facing=south,part=head]
+setblock 1 100 8 minecraft:crafting_table
+fill 9 100 0 12 102 0 minecraft:red_wool
+fill 9 100 2 12 102 2 minecraft:light_blue_stained_glass
+fill 9 100 4 12 102 4 minecraft:diamond_ore
+fill -12 100 0 -9 102 0 minecraft:oak_planks
+fill -12 100 2 -9 102 2 minecraft:cobblestone
+fill -12 100 4 -9 102 4 minecraft:gold_block
+setblock -10 100 6 minecraft:oak_door[half=lower]
+setblock -10 101 6 minecraft:oak_door[half=upper]
+summon minecraft:cow 4 100 0
+summon minecraft:sheep -4 100 0 {Color:14b}
+summon minecraft:creeper 0 100 4 {NoAI:1b}
+summon minecraft:villager -7 100 3 {NoAI:1b}
+summon minecraft:armor_stand 6 100 3 {ShowArms:1b}
+setworldspawn 0 100 -8

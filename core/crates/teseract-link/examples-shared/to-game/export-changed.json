@@ -1,0 +1,20 @@
+{
+  "head": {
+    "job": {
+      "created_at": "2026-12-24T01:02:03.004Z",
+      "drawn_by": "worker",
+      "error": null,
+      "frames_done": 150,
+      "frames_total": 300,
+      "id": "00000000-0000-4000-8000-000000000020",
+      "name": "장면 1",
+      "output_paths": [],
+      "pause_reason": null,
+      "progress": 0.5,
+      "requested_by": "ai:claude-code",
+      "scene_id": "00000000-0000-4000-8000-000000000010",
+      "state": "running"
+    },
+    "type": "export_changed"
+  }
+}

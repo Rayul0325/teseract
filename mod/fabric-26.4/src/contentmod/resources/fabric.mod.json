@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "contenttest",
+	"version": "1.0.0",
+	"name": "Content for the tests of Teseract",
+	"environment": "*",
+	"license": "Apache-2.0",
+	"entrypoints": {
+		"main": ["teseract.content.Content"],
+		"client": ["teseract.content.ContentClient"]
+	},
+	"depends": { "fabric-api": "*" }
+}

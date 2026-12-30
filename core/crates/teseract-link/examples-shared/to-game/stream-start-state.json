@@ -1,0 +1,10 @@
+{
+  "body": "010203",
+  "head": {
+    "item": "start_state",
+    "more": true,
+    "stream": 1,
+    "tick": 0,
+    "type": "stream_data"
+  }
+}

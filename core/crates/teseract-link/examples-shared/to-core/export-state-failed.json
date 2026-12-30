@@ -1,0 +1,13 @@
+{
+  "head": {
+    "error": {
+      "detail": "the graphics card stopped answering",
+      "error": "export_failed"
+    },
+    "generation": 1234567890123456,
+    "job_id": "00000000-0000-4000-8000-000000000020",
+    "next_frame": 12,
+    "state": "failed",
+    "type": "export_state"
+  }
+}

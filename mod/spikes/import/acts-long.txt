@@ -1,0 +1,74 @@
+# A journey of six minutes over new land, to see when Flashback begins another piece by itself.
+wait 12
+tp Tester 8 130 0 -180 30
+wait 10
+tp Tester 32 130 8 -160 30
+wait 10
+tp Tester 56 130 16 -140 30
+wait 10
+tp Tester 80 130 24 -120 30
+wait 10
+tp Tester 104 130 32 -100 30
+wait 10
+tp Tester 128 130 40 -80 30
+wait 10
+tp Tester 152 130 48 -60 30
+wait 10
+tp Tester 176 130 56 -40 30
+wait 10
+tp Tester 200 130 64 -20 30
+wait 10
+tp Tester 224 130 72 0 30
+wait 10
+tp Tester 248 130 80 20 30
+wait 10
+tp Tester 272 130 88 40 30
+wait 10
+tp Tester 296 130 96 60 30
+wait 10
+tp Tester 320 130 104 80 30
+wait 10
+tp Tester 344 130 112 100 30
+wait 10
+tp Tester 368 130 120 120 30
+wait 10
+tp Tester 392 130 128 140 30
+wait 10
+tp Tester 416 130 136 160 30
+wait 10
+tp Tester 440 130 144 -180 30
+wait 10
+tp Tester 464 130 152 -160 30
+wait 10
+tp Tester 488 130 160 -140 30
+wait 10
+tp Tester 512 130 168 -120 30
+wait 10
+tp Tester 536 130 176 -100 30
+wait 10
+tp Tester 560 130 184 -80 30
+wait 10
+tp Tester 584 130 192 -60 30
+wait 10
+tp Tester 608 130 200 -40 30
+wait 10
+tp Tester 632 130 208 -20 30
+wait 10
+tp Tester 656 130 216 0 30
+wait 10
+tp Tester 680 130 224 20 30
+wait 10
+tp Tester 704 130 232 40 30
+wait 10
+tp Tester 728 130 240 60 30
+wait 10
+tp Tester 752 130 248 80 30
+wait 10
+tp Tester 776 130 256 100 30
+wait 10
+tp Tester 800 130 264 120 30
+wait 10
+tp Tester 824 130 272 140 30
+wait 10
+tp Tester 848 130 280 160 30
+wait 10

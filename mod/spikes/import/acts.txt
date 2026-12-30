@@ -1,0 +1,42 @@
+# One every quarter of a second. What a version does not know, it leaves out.
+tp @a 0 100 -8
+tp @a 0 100 -7.5 0 10
+give @a minecraft:diamond_sword
+tp @a 0.5 100 -7 5 10
+setblock 8 101 9 minecraft:redstone_block
+tp @a 1 100 -6.5 10 10
+setblock 0 100 2 minecraft:tnt
+tp @a 1.5 100 -6 15 10
+summon minecraft:zombie 5 100 -3 {NoAI:1b,CustomName:'"Bob"'}
+tp @a 2 100 -5.5 20 10
+effect give @a minecraft:speed 5
+tp @a 2 100 -5 25 10
+title @a title {"text":"Hello"}
+tp @a 2 100 -4.5 30 10
+scoreboard objectives add test dummy
+scoreboard objectives setdisplay sidebar test
+scoreboard players set Tester test 5
+tp @a 2 100 -4 35 10
+bossbar add test:bar {"text":"Bar"}
+bossbar set test:bar players @a
+weather rain
+tp @a 1.5 100 -4 40 10
+summon minecraft:item 3 101 -2 {Item:{id:"minecraft:diamond",Count:1b,count:1}}
+playsound minecraft:block.note_block.harp master @a
+particle minecraft:flame 0 102 0 1 1 1 0 20
+summon minecraft:lightning_bolt 8 100 6
+team add red
+team modify red color red
+team join red Tester
+xp add @a 30
+tp @a 1 100 -4 45 10
+summon minecraft:minecart 4 101 -4 {Passengers:[{id:"minecraft:pig",NoAI:1b}]}
+setblock -2 100 2 minecraft:oak_sign{Text1:'{"text":"old"}',front_text:{messages:['"new"','""','""','""']}}
+setblock -3 100 2 minecraft:furnace
+tp @a 0.5 100 -4 50 10
+fill -12 100 0 -9 102 0 minecraft:birch_planks
+weather clear
+clear @a
+execute in minecraft:the_nether run setblock 0 100 0 minecraft:stone
+tp @a 0 100 -4 55 10
+say The end

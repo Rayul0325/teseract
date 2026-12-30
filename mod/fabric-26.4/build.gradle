@@ -1,0 +1,290 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+repositories {
+	exclusiveContent {
+		forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+		filter { includeGroup 'maven.modrinth' }
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'teseract-test'
+		enableGameTests = false
+		enableClientGameTests = true
+		username = 'TeseractTest'
+	}
+}
+
+// Dear ImGui for the three systems. scripts/build-imgui.sh makes these files, and the mod file has them where imgui-java looks.
+sourceSets { main { resources.srcDir 'imgui/files' } }
+
+// A mod that adds one of everything, for tests with such mods. It is a file of its own and never in ours.
+sourceSets {
+	contentmod {
+		compileClasspath += main.compileClasspath
+		runtimeClasspath += main.runtimeClasspath - main.output
+	}
+}
+tasks.register('contentModJar', Jar) {
+	archiveFileName = 'content-for-tests.jar'
+	destinationDirectory = layout.buildDirectory.dir('content-mod')
+	from sourceSets.contentmod.output
+}
+
+// Helpers for both kinds of tests, above all the stand-in core.
+sourceSets {
+	test { java.srcDir 'src/testshared/java' }
+	gametest { java.srcDir 'src/testshared/java' }
+}
+
+// The pretend core for tests. `cargo build -p teseract-link --bin teseract-stand-in-core` in core/ makes it; scripts/verify.sh
+// does that first. -PstandInCore=<file> takes another one.
+def program = System.getProperty('os.name').startsWith('Windows') ? 'teseract-stand-in-core.exe' : 'teseract-stand-in-core'
+def standInCore = file(providers.gradleProperty('standInCore').getOrElse("../../core/target/debug/$program"))
+// The real core for the game tests that need it: `cargo build -p teseract --release` in core/. -PrealCore=<file> takes another one.
+def realCore = file(providers.gradleProperty('realCore').getOrElse("../../core/target/release/${program.replace('-stand-in-core', '')}"))
+def examples = file('../../core/crates/teseract-link/examples-shared')
+
+// What Teseract adds to the time the game takes to start: gradlew runStartBench -Prounds=12. Opens and closes the game again and again.
+sourceSets {
+	startclock {
+		compileClasspath += main.compileClasspath
+		runtimeClasspath += main.runtimeClasspath - main.output
+	}
+}
+tasks.register('runStartBench', JavaExec) {
+	dependsOn 'classes', 'startclockClasses', 'configureClientLaunch'
+	mainClass = 'teseract.clock.StartBench'
+	classpath = sourceSets.startclock.output
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	def dir = file('build/run/startBench')
+	def without = sourceSets.startclock.runtimeClasspath, added = sourceSets.main.output
+	def rounds = providers.gradleProperty('rounds').getOrElse('12')
+	def config = file('.gradle/loom-cache/launch.cfg').path
+	inputs.files without, added
+	doFirst {
+		dir.mkdirs()
+		args config, dir.path, rounds, without.asPath, added.asPath, "$standInCore|--out|$dir/core"
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// The editor. The native files for it are our own builds, see above.
+	include implementation("io.github.spair:imgui-java-binding:${project.imgui_version}")
+	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
+}
+
+// Other mods that draw the world their own way, for -Pshaders. Fetched only when somebody asks for them.
+configurations { shaderMods { transitive = false } }
+dependencies {
+	shaderMods 'maven.modrinth:sodium:mc26.4-0.9.4-fabric'
+	shaderMods 'maven.modrinth:iris:1.12.5+26.4.1-fabric'
+}
+
+processResources {
+	def version = project.version
+	// The mod and the core inside it are built from the same tree, so there is one place for the core's version.
+	def coreVersion = providers.fileContents(layout.projectDirectory.file('../../core/Cargo.toml')).asText.map { (it =~ /(?m)^version = "(.+)"/)[0][1] }.get()
+	inputs.property 'version', version
+	inputs.property 'core_version', coreVersion
+	filesMatching('fabric.mod.json') { expand 'version': version, 'core_version': coreVersion }
+}
+
+// Java on Windows may end without a word while the game starts (JDK-8394484). The core starts hidden games in the same way.
+if (System.getProperty('os.name').startsWith('Windows')) tasks.withType(JavaExec).configureEach {
+	jvmArgs '-XX:+IgnoreUnrecognizedVMOptions', '-XX:+UnlockDiagnosticVMOptions', '-XX:+AlwaysPreTouchStacks'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+	options.encoding = 'UTF-8'
+	options.compilerArgs += ['-Xlint:all,-processing,-serial,-classfile,-try', '-Werror']
+}
+
+test {
+	useJUnitPlatform()
+	inputs.dir examples
+	inputs.files standInCore
+	systemProperty 'teseract.examples', examples.path
+	systemProperty 'teseract.test.stand-in', standInCore.path
+	systemProperty 'teseract.test.dir', layout.buildDirectory.dir('tmp/link-tests').get().asFile.path
+}
+
+// -Pgraphics=vulkan|opengl picks how the game draws, -Ponly=RecordTest which tests run. Tests make no sound on the speakers.
+// -Pwindowless needs no desktop, only with Vulkan: gradlew runClientGameTest -Pwindowless -Ponly=CameraTest
+// -Prounds=10 repeats what may depend on luck, each time in a new world: gradlew runClientGameTest -Prounds=10 -Ponly=CameraTest.blocks
+// -Pshaders adds Sodium and Iris with a tiny shader pack of our own: gradlew runClientGameTest -Pshaders -Ponly=WatchTest.shaders
+// Only with Vulkan on a Mac: in OpenGL these two crash inside Apple's driver whenever a world takes the place of another, also when a player just goes into the nether.
+// -Pshadows is the same with another pack of ours, which shows only what throws a shadow: gradlew runClientGameTest -Pshadows -Ponly=HideTest.shadow,LandTest.shadow
+// -Psodium adds only Sodium: gradlew runClientGameTest -Psodium -Ponly=WatchTest.outside
+// -PshaderPack=<file> takes a real pack instead. Nobody may commit one.
+// The part with a dedicated server needs somebody who has agreed to the Minecraft EULA (https://aka.ms/MinecraftEULA) for this computer and says so
+// in the gradle.properties of the Gradle user folder: teseractMinecraftEula=true. Never in this repository.
+tasks.named('runClientGameTest') {
+	def eula = providers.gradleProperty('teseractMinecraftEula').getOrElse('false').toBoolean()
+	jvmArgs "-Dteseract.test.eula=$eula"
+	jvmArgs "-Dteseract.graphics=${providers.gradleProperty('graphics').get()}"
+	def dir = file('build/run/clientGameTest')
+	// Not the user's own Teseract folder, and not the real core.
+	jvmArgs "-Dteseract.data=$dir/teseract", "-Dteseract.test.stand-in=$standInCore", "-Dteseract.test.dir=$dir/stand-in",
+			"-Dteseract.core.command=$standInCore|--out|$dir/stand-in/default", "-Dteseract.test.core=$realCore", "-Dteseract.test.only=${providers.gradleProperty('only').getOrElse('')}", "-Dteseract.test.rounds=${providers.gradleProperty('rounds').getOrElse('1')}"
+	if (providers.gradleProperty('times').present) jvmArgs "-Dteseract.test.times=${providers.gradleProperty('times').get()}"
+	// -PffmpegPath=<file> for the videos. Without it, the first one fetches it as it does for a user, and later runs use that.
+	jvmArgs "-Dteseract.test.ffmpeg=${providers.gradleProperty('ffmpegPath').getOrElse('')}"
+	def realPack = providers.gradleProperty('shaderPack').getOrNull()
+	def shadows = providers.gradleProperty('shadows').present
+	def shaders = realPack != null || shadows || providers.gradleProperty('shaders').present, pack = file(shadows ? 'src/gametest/shadowpack' : 'src/gametest/shaderpack')
+	if (realPack != null) jvmArgs '-Dteseract.test.pack=real'
+	else if (shadows) jvmArgs '-Dteseract.test.pack=shadows'
+	if (shaders) jvmArgs "-Dfabric.addMods=${configurations.shaderMods.files.join(File.pathSeparator)}"
+	else if (providers.gradleProperty('sodium').present) jvmArgs "-Dfabric.addMods=${configurations.shaderMods.files.find { it.name.startsWith('sodium') }}"
+	// -Pcontent[=front|updated|wide] adds the mod with blocks and creatures for the tests, in an edition: gradlew runClientGameTest -Pcontent=front -Ponly=OtherServerTest
+	def content = providers.gradleProperty('content').getOrNull()
+	if (content != null) {
+		dependsOn 'contentModJar'
+		jvmArgs "-Dfabric.addMods=${file('build/content-mod/content-for-tests.jar').path}", "-Dteseract.test.content=$content"
+	}
+	// Vulkan needs no window, so the tests can run beside other work and on a computer nobody is signed in to: -Pwindowless
+	if (providers.gradleProperty('windowless').present) {
+		jvmArgs '-Dteseract.test.windowless=true'
+		environment 'SDL_VIDEO_DRIVER', 'offscreen'
+	}
+	doFirst {
+		if (shaders) {
+			new File(dir, 'shaderpacks/teseract-test').deleteDir()
+			for (name in pack.list().sort()) {
+				def to = new File(dir, "shaderpacks/teseract-test/shaders/$name")
+				to.parentFile.mkdirs()
+				to.text = new File(pack, name).text
+			}
+			if (realPack != null) new File(dir, "shaderpacks/${new File(realPack).name}").bytes = new File(realPack).bytes
+			new File(dir, 'config').mkdirs()
+			new File(dir, 'config/iris.properties').text = "enableShaders=true\nshaderPack=${realPack == null ? 'teseract-test' : new File(realPack).name}\ndisableUpdateMessage=true\n"
+		}
+		if (!standInCore.exists()) throw new GradleException("$standInCore is missing. In core/: cargo build -p teseract-link --bin teseract-stand-in-core")
+		dir.mkdirs()
+		new File(dir, 'options.txt').text = 'soundCategory_master:0.0\npauseOnLostFocus:false\n'
+		if (eula) new File(dir, 'eula.txt').text = 'eula=true\n'
+	}
+}
+
+// Starts hidden games without a game beside them, so it needs no screen: gradlew runWorkerCheck -Pgraphics=vulkan
+// -PexpectedGraphics=vulkan: where OpenGL cannot work and the hidden game should help itself.
+tasks.register('runWorkerCheck', JavaExec) {
+	dependsOn 'gametestClasses', 'configureClientLaunch'
+	mainClass = 'teseract.test.WorkerCheck'
+	classpath = sourceSets.gametest.runtimeClasspath
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	def dir = file('build/run/workerCheck')
+	jvmArgs "-Dteseract.test.stand-in=$standInCore", "-Dteseract.test.dir=$dir/stand-in"
+	def wanted = providers.gradleProperty('graphics').get()
+	args file('.gradle/loom-cache/launch.cfg').path, "$dir/teseract", wanted, providers.gradleProperty('expectedGraphics').getOrElse(wanted)
+	doFirst { dir.mkdirs() }
+}
+
+// A game that records in real time and then plays and compares its own recording: gradlew runRecordCheck -Pgraphics=vulkan. With -Pwindowless it needs no screen.
+tasks.register('runRecordCheck', JavaExec) {
+	dependsOn 'gametestClasses', 'configureClientLaunch'
+	mainClass = 'teseract.test.RecordCheck'
+	classpath = sourceSets.gametest.runtimeClasspath
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	def dir = file('build/run/recordCheck')
+	jvmArgs "-Dteseract.test.stand-in=$standInCore", "-Dteseract.test.dir=$dir/stand-in"
+	if (providers.gradleProperty('windowless').present) jvmArgs '-Dteseract.test.windowless=true'
+	args file('.gradle/loom-cache/launch.cfg').path, dir.path, providers.gradleProperty('graphics').get()
+	doFirst { dir.mkdirs() }
+}
+
+// The same with the real core, and the game opens its recording as a user does: gradlew runReplayCheck -Pgraphics=vulkan [-Pwindowless]
+// -Phour=72000 measures leaps in a recording with so many ticks instead, which takes as long as they do. -Phour=<recording> takes one from before.
+tasks.register('runReplayCheck', JavaExec) {
+	dependsOn 'gametestClasses', 'configureClientLaunch'
+	mainClass = 'teseract.test.RecordCheck'
+	classpath = sourceSets.gametest.runtimeClasspath
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	def dir = file('build/run/replayCheck')
+	if (providers.gradleProperty('windowless').present) jvmArgs '-Dteseract.test.windowless=true'
+	args file('.gradle/loom-cache/launch.cfg').path, dir.path, providers.gradleProperty('graphics').get(), realCore.path
+	if (providers.gradleProperty('hour').present) args providers.gradleProperty('hour').get()
+	doFirst { dir.mkdirs() }
+}
+
+// Previews from the command line while a user plays, and what the user notices of it: gradlew runPreviewCheck -Pgraphics=vulkan [-Pwindowless] [-PshaderPack=<file>]
+tasks.register('runPreviewCheck', JavaExec) {
+	dependsOn 'gametestClasses', 'configureClientLaunch'
+	mainClass = 'teseract.test.PreviewCheck'
+	classpath = sourceSets.gametest.runtimeClasspath
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	def dir = file('build/run/previewCheck')
+	if (providers.gradleProperty('windowless').present) jvmArgs '-Dteseract.test.windowless=true'
+	args file('.gradle/loom-cache/launch.cfg').path, dir.path, providers.gradleProperty('graphics').get(), realCore.path
+	def pack = providers.gradleProperty('shaderPack').getOrNull()
+	// -PshaderModFiles=<files> where Gradle cannot fetch Sodium and Iris itself.
+	if (pack != null) args pack, providers.gradleProperty('shaderModFiles').getOrNull() ?: configurations.shaderMods.files.join(File.pathSeparator)
+	doFirst { dir.mkdirs() }
+}
+
+// Videos from the command line: how fast, how much memory, silent, time in shaders, pauses: gradlew runVideoCheck -Pgraphics=vulkan [-Pwindowless] [-Pseconds=10] [-Ptimes=60] [-Pshared=<folder>] [-Ponly=closed,takes,speed,time,joint,again,queue,cuts,previews,pauses] [-PshaderPack=<file>] [-PffmpegPath=<file>]
+tasks.register('runVideoCheck', JavaExec) {
+	dependsOn 'gametestClasses', 'configureClientLaunch'
+	mainClass = 'teseract.test.VideoCheck'
+	classpath = sourceSets.gametest.runtimeClasspath
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	def dir = file('build/run/videoCheck')
+	if (providers.gradleProperty('windowless').present) jvmArgs '-Dteseract.test.windowless=true'
+	jvmArgs "-Dteseract.test.only=${providers.gradleProperty('only').getOrElse('')}", "-Dteseract.test.times=${providers.gradleProperty('times').getOrElse('60')}", "-Dteseract.test.dir=$dir/stand-in", "-Dteseract.test.ffmpeg=${providers.gradleProperty('ffmpegPath').getOrElse('')}"
+	args file('.gradle/loom-cache/launch.cfg').path, dir.path, providers.gradleProperty('graphics').get(), realCore.path, providers.gradleProperty('seconds').getOrElse('10')
+	// For `takes`: a folder with a recording that several builds use in turn, made by the first of them. With -Pkeep=<name> it also keeps the pictures of a scene there and compares them with those of the other builds.
+	def shared = providers.gradleProperty('shared').getOrNull()
+	if (shared != null) jvmArgs "-Dteseract.test.shared=$shared", '-Dteseract.test.ticks=760', "-Dteseract.test.keep=${providers.gradleProperty('keep').getOrElse('')}"
+	def pack = providers.gradleProperty('shaderPack').getOrNull()
+	if (pack != null) args pack, providers.gradleProperty('shaderModFiles').getOrNull() ?: configurations.shaderMods.files.join(File.pathSeparator)
+	doFirst { dir.mkdirs() }
+}
+
+// Brings in recordings of Flashback and compares them with ours of the same minutes: gradlew runImportCheck -Pgraphics=vulkan [-Pwindowless] -Pfiles=<folder>
+tasks.register('runImportCheck', JavaExec) {
+	dependsOn 'gametestClasses', 'configureClientLaunch'
+	mainClass = 'teseract.test.ImportCheck'
+	classpath = sourceSets.gametest.runtimeClasspath
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	def dir = file('build/run/importCheck')
+	if (providers.gradleProperty('windowless').present) jvmArgs '-Dteseract.test.windowless=true'
+	jvmArgs "-Dteseract.test.dir=$dir/stand-in"
+	args file('.gradle/loom-cache/launch.cfg').path, dir.path, providers.gradleProperty('graphics').get(), realCore.path, providers.gradleProperty('files').getOrElse('')
+	doFirst { dir.mkdirs() }
+}
+
+// What recording costs, measured in a real game: gradlew runRecordBench -Pgraphics=vulkan [-Prounds=12] [-Pwalk=180] [-Ppoints=100] [-Pwindowless]. Its frames only count with a screen and takes a quarter of an hour. With the real core if it is built.
+tasks.register('runRecordBench', JavaExec) {
+	dependsOn 'gametestClasses', 'configureClientLaunch'
+	mainClass = 'teseract.test.RecordBench'
+	classpath = sourceSets.gametest.runtimeClasspath
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	def dir = file('build/run/recordBench')
+	jvmArgs "-Dteseract.test.stand-in=$standInCore", "-Dteseract.test.dir=$dir/stand-in", "-Dteseract.test.core=$realCore"
+	if (providers.gradleProperty('windowless').present) jvmArgs '-Dteseract.test.windowless=true'
+	['rounds', 'walk', 'points'].each { name -> def set = providers.gradleProperty(name).getOrNull(); if (set) jvmArgs "-Dteseract.test.$name=$set" }
+	if (providers.gradleProperty('parts').present) jvmArgs "-Dteseract.test.parts=${providers.gradleProperty('parts').get() ?: 'all'}"
+	args file('.gradle/loom-cache/launch.cfg').path, dir.path, providers.gradleProperty('graphics').get()
+	doFirst { dir.mkdirs() }
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar { from('../../LICENSE', '../../THIRD-PARTY-NOTICES.md', '../../THIRD-PARTY-LICENSES.txt') }
+// The core programs inside the mod file, with -PcoreDist, and the check of the finished file.
+apply from: 'gradle/ship.gradle'
+// The finished file, installed as people do it. A script of its own does not know Loom's classes by name.
+ext.productionRun = net.fabricmc.loom.task.prod.ClientProductionRunTask
+apply from: 'gradle/installed.gradle'

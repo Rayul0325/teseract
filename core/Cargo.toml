@@ -1,0 +1,69 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "Apache-2.0"
+authors = ["Rayul"]
+repository = "https://github.com/Rayul0325/teseract"
+publish = false
+
+[workspace.dependencies]
+teseract-core = { path = "crates/teseract-core" }
+teseract-timeline = { path = "crates/teseract-timeline" }
+teseract-store = { path = "crates/teseract-store" }
+teseract-link = { path = "crates/teseract-link" }
+teseract-import = { path = "crates/teseract-import" }
+teseract-render = { path = "crates/teseract-render" }
+teseract-camera-export = { path = "crates/teseract-camera-export" }
+teseract-workers = { path = "crates/teseract-workers" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+zstd = { version = "0.13", default-features = false }
+sha2 = "0.10"
+# Changes one setting and leaves the comments of the user as they are.
+toml_edit = { version = "0.25", features = ["serde"] }
+crc32fast = "1"
+tempfile = "3"
+# How much room a disk has left.
+fs4 = { version = "1", default-features = false, features = ["sync"] }
+# Only on Windows: named pipes and mapped files in teseract-link, files for one user in teseract-store.
+windows-sys = { version = "0.61", default-features = false }
+# sin, cos and atan2 with the same bits on every computer; those of the standard library differ by system.
+libm = { version = "0.2", default-features = false }
+# Unpacks the few lines that say which mod a jar is.
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+# Reads the first lines of an HTTP request. Small, without dependencies, and used by most HTTP servers in Rust, so the
+# part that strangers can reach is not our own.
+httparse = { version = "1", default-features = false, features = ["std"] }
+# Pictures in JSON.
+base64 = { version = "0.23", default-features = false, features = ["alloc"] }
+# Only on Mac and Linux: leaving the session of whoever started the core, and waiting for the system's wish to end.
+libc = "0.2"
+proptest = { version = "1", default-features = false, features = ["std"] }
+
+# Started often and shipped inside the mod: size and startup come first.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+debug = false
+panic = "unwind"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"

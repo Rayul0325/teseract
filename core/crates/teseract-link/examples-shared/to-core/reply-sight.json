@@ -1,0 +1,44 @@
+{
+  "head": {
+    "id": 14,
+    "result": {
+      "seen": [
+        {
+          "first_solid": null,
+          "inside": null,
+          "no_land_at": [
+            16,
+            64,
+            9
+          ],
+          "obstacle": {
+            "block": "minecraft:oak_leaves",
+            "distance": 7.125,
+            "kind": "leaves",
+            "pos": [
+              4,
+              64,
+              3
+            ]
+          }
+        },
+        {
+          "first_solid": null,
+          "inside": {
+            "block": "minecraft:stone",
+            "distance": 0.0,
+            "kind": "solid",
+            "pos": [
+              0,
+              63,
+              -4
+            ]
+          },
+          "no_land_at": null,
+          "obstacle": null
+        }
+      ]
+    },
+    "type": "reply"
+  }
+}

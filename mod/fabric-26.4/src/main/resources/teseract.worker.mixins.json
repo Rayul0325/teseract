@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "teseract.worker.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ConnectScreenMixin",
+		"FramerateLimitTrackerMixin",
+		"FrontendGpuDeviceMixin",
+		"GameNarratorMixin",
+		"LibraryMixin",
+		"MacosUtilMixin",
+		"MessageBoxMixin",
+		"MinecraftMixin",
+		"MouseHandlerMixin",
+		"SoundEngineMixin",
+		"WindowMixin"
+	],
+	"injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,14 @@
+{
+  "head": {
+    "action": "start_yours",
+    "core_version": "0.1.0",
+    "error": {
+      "error": "core_outdated",
+      "hint": "잠깐만 기다려 주세요. 저절로 다시 붙어요.",
+      "message": "지금 도는 Teseract(0.1.0)를 새로 깐 것(0.2.0)으로 바꾸고 있어요."
+    },
+    "protocol_max": 1,
+    "protocol_min": 1,
+    "type": "refused"
+  }
+}

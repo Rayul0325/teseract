@@ -1,0 +1,13 @@
+{
+  "head": {
+    "adapter": "fabric-26.4",
+    "adapter_version": "0.1.0",
+    "client_id": "00000000-0000-4000-8000-000000000072",
+    "core_version": "0.1.0",
+    "mc_version": "26.4.1",
+    "protocol_max": 1,
+    "protocol_min": 1,
+    "role": "worker",
+    "type": "hello"
+  }
+}

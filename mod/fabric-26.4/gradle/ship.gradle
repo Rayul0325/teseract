@@ -1,0 +1,111 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.util.zip.ZipFile
+
+// The mod file that is given to people: gradlew build -PcoreDist=<folder that scripts/build-core.sh filled>
+// Without coreDist the mod file has no core inside. That is enough for development, where the tests say which core to start.
+def given = providers.gradleProperty('coreDist')
+if (!given.present) return
+
+def dist = file(given.get())
+def programs = ['macos-arm64': 'teseract', 'macos-x86_64': 'teseract', 'windows-x86_64': 'teseract.exe', 'linux-x86_64': 'teseract'].collect { "${it.key}/${it.value}".toString() }
+// To try something on a Mac while the other computers are away. Such a file is not given to people.
+if (providers.gradleProperty('onlyMac').present) programs = programs.findAll { it.startsWith('macos-') }
+// For the computer it is built on, with the core of that system alone: scripts/build-here.sh. Not given to people either.
+def only = providers.gradleProperty('onlyCore')
+if (only.present) {
+	programs = programs.findAll { it.startsWith(only.get() + '/') }
+	if (!programs) throw new GradleException("There is no core for a system called ${only.get()}")
+}
+def inside = 'teseract-core/'
+def papers = ['LICENSE', 'THIRD-PARTY-NOTICES.md', 'THIRD-PARTY-LICENSES.txt']
+
+tasks.named('jar') {
+	from(dist) {
+		include programs
+		into 'teseract-core'
+	}
+}
+
+// Everything of others in the finished file has an entry with its licence, and the lists are up to date. Needs python3 and
+// cargo, which only lists the crates and compiles nothing.
+def checkNotices = tasks.register('checkNotices', Exec) {
+	description = 'Checks that the mod file names the licences of everything in it.'
+	group = 'verification'
+	def jarFile = tasks.named('jar').flatMap { it.archiveFile }
+	inputs.file jarFile
+	executable 'python3'
+	args file('../../scripts/notices.py').path, 'check', '--jar'
+	argumentProviders.add({ [jarFile.get().asFile.path] } as CommandLineArgumentProvider)
+}
+
+// Opens the finished file and looks at what is really in it.
+def checkShippedJar = tasks.register('checkShippedJar') {
+	description = 'Checks the finished mod file: the right core programs, nothing that is only for tests, not too big.'
+	group = 'verification'
+	dependsOn checkNotices
+	def jarFile = tasks.named('jar').flatMap { it.archiveFile }
+	def ours = files(sourceSets.main.output.classesDirs, sourceSets.main.output.resourcesDir)
+	def paperFiles = papers.collectEntries { [it, file("../../$it")] }
+	def notes = new File(dist, 'manifest.json')
+	inputs.file jarFile
+	inputs.files ours, paperFiles.values()
+	inputs.file notes
+	def done = layout.buildDirectory.file('shipped-jar.txt')
+	outputs.file done
+	doLast {
+		def file = jarFile.get().asFile
+		def manifest = new JsonSlurper().parse(notes)
+		def sha = { byte[] bytes -> MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString() }
+		def wrong = [], report = []
+		def expected = [] as Set
+		ours.files.each { root -> if (root.directory) root.eachFileRecurse { if (it.file) expected << root.toPath().relativize(it.toPath()).toString().replace('\\', '/') } }
+		new ZipFile(file).withCloseable { zip ->
+			def names = zip.entries().findAll { !it.directory }*.name
+			names.countBy { it }.each { name, n -> if (n > 1) wrong << "$name is there $n times" }
+			def read = { String name -> zip.getEntry(name)?.with { entry -> zip.getInputStream(entry).withCloseable { it.readAllBytes() } } }
+
+			if (manifest.programs*.file.sort() != programs.sort(false)) wrong << "the manifest lists ${manifest.programs*.file}"
+			manifest.programs.each { program ->
+				byte[] bytes = read(inside + program.file)
+				if (bytes == null) { wrong << "${program.file} is missing"; return }
+				if (bytes.length != program.size || sha(bytes) != program.sha256) wrong << "${program.file} is not the one in the manifest"
+				if (bytes.length > 10_000_000) wrong << "${program.file} has ${bytes.length} bytes, more than 10 MB"
+				report << "${program.file}: ${bytes.length} bytes, ${zip.getEntry(inside + program.file).compressedSize} in the mod file, SHA-256 ${program.sha256}"
+			}
+			def mod = new JsonSlurper().parse(read('fabric.mod.json'))
+			if (mod.custom['teseract:core_version'] != manifest.version) wrong << "the mod wants core ${mod.custom['teseract:core_version']}, but the programs are ${manifest.version}"
+			paperFiles.each { name, source -> if (!Arrays.equals(read(name), source.bytes)) wrong << "$name is missing or old" }
+
+			// Everything else has to come from the source set `main`, or be a library that it includes. So tests, the
+			// prototype and pretend programs cannot slip in, whatever they are called.
+			def allowed = expected + programs.collect { inside + it } + papers + ['META-INF/MANIFEST.MF']
+			names.each { name ->
+				if (!(name in allowed) && !(name ==~ '(?i)META-INF/jars/(?!.*(test|prototype|pretend|stand-in)).+\\.jar')) wrong << "$name does not belong there"
+			}
+			names.each { name ->
+				// Those of Dear ImGui are what they should be: checkNotices compares them with the manifest.
+				if (name.startsWith(inside) || name.startsWith('io/imgui/java/native-bin/') || !(name in expected)) return
+				byte[] bytes = read(name)
+				def start = bytes.length < 4 ? '' : bytes[0..3].collect { String.format('%02x', it) }.join()
+				if (start in ['7f454c46', 'cffaedfe', 'cafebabf'] || start.startsWith('4d5a')) wrong << "$name is a program"
+			}
+		}
+		if (file.length() > 40_000_000) wrong << "the mod file has ${file.length()} bytes, more than 40 MB"
+		if (wrong) throw new GradleException("$file.name must not be given to anybody:\n  " + wrong.join('\n  '))
+		report << "$file.name: ${file.length()} bytes, SHA-256 ${sha(file.bytes)}, core ${manifest.version} from ${manifest.commit}"
+		done.get().asFile.text = report.join('\n') + '\n'
+		report.each { logger.lifecycle it }
+	}
+}
+tasks.named('check') { dependsOn checkShippedJar }
+
+// Takes the core for this computer out of the finished mod file the way the game does, starts it and asks it something.
+tasks.register('runShippedCore', JavaExec) {
+	dependsOn checkShippedJar
+	mainClass = 'teseract.core.ShippedCore'
+	// The finished file itself, not the classes it was made of.
+	classpath = files(tasks.named('jar').flatMap { it.archiveFile }, sourceSets.test.output.classesDirs) + configurations.runtimeClasspath
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	args layout.buildDirectory.dir('tmp/shipped-core').get().asFile.path
+}

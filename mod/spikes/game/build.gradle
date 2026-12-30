@@ -1,0 +1,39 @@
+// Throwaway experiments. Not part of the product; nothing here is shipped.
+plugins { id 'net.fabricmc.fabric-loom' version '1.20.2' }
+
+repositories {
+	exclusiveContent {
+		forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+		filter { includeGroup 'maven.modrinth' }
+	}
+}
+
+configurations { shaderMods { transitive = false } }
+
+dependencies {
+	minecraft 'com.mojang:minecraft:26.4.1'
+	implementation 'net.fabricmc:fabric-loader:0.20.1'
+	implementation 'net.fabricmc.fabric-api:fabric-api:0.170.1+26.4.1'
+	// Fetched on the test computer only when an experiment asks for them.
+	shaderMods 'maven.modrinth:sodium:mc26.4-0.9.4-fabric'
+	shaderMods 'maven.modrinth:iris:1.12.5+26.4.1-fabric'
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8' }
+
+// Writes the class path and the shader mod jars, so run.sh can start Java itself with any memory limit or folder.
+tasks.register('writeLaunch') {
+	dependsOn 'classes', 'configureClientLaunch'
+	def cp = sourceSets.main.runtimeClasspath
+	// -PnoShaderMods: on the Windows PCs those jars are copied over by hand, never fetched there.
+	def shader = project.hasProperty('noShaderMods') ? files() : configurations.shaderMods
+	inputs.files(cp)
+	inputs.files(shader)
+	def out = file('build/launch')
+	outputs.dir(out)
+	doLast {
+		out.mkdirs()
+		new File(out, 'classpath').text = cp.files.findAll { it.exists() }.join(File.pathSeparator)
+		new File(out, 'shadermods').text = shader.files.join(File.pathSeparator)
+	}
+}

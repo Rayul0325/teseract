@@ -1,0 +1,1 @@
+{ "schemaVersion": 1, "id": "import-trial-hand", "version": "1", "environment": "client", "mixins": ["hand.mixins.json"] }

@@ -1,0 +1,18 @@
+{
+	"teseract.core.no_program": "이 Teseract 모드 파일에는 이 컴퓨터에서 도는 Teseract 프로그램이 없어요.",
+	"teseract.core.no_program.hint": "맥, 64비트 윈도우, 64비트 리눅스에서 쓸 수 있어요. 그중 하나라면 모드 파일을 다시 받아 주세요.",
+	"teseract.core.cannot_write": "Teseract 프로그램을 이 컴퓨터에 저장하지 못했어요.",
+	"teseract.core.cannot_write.hint": "디스크에 남은 자리가 있는지, 보안 프로그램이 Teseract 폴더를 막고 있지 않은지 봐 주세요. 저절로 다시 해 봐요.",
+	"teseract.core.cannot_run": "Teseract 프로그램을 켜지 못했어요.",
+	"teseract.core.cannot_run.hint": "보안 프로그램이 막고 있을 수 있어요. 거기서 Teseract를 허용해 주세요. 저절로 다시 해 봐요.",
+	"teseract.core.ends_at_once": "Teseract 프로그램이 켜지자마자 꺼져요.",
+	"teseract.core.ends_at_once.hint": "저절로 다시 해 봐요. 계속 이러면 컴퓨터를 껐다 켠 뒤 게임을 다시 켜 주세요.",
+	"teseract.core.does_not_answer": "Teseract 프로그램이 대답하지 않아요.",
+	"teseract.core.does_not_answer.hint": "컴퓨터가 아주 바쁠 수 있어요. 저절로 다시 해 봐요. 게임은 계속해도 돼요.",
+	"teseract.core.keeps_breaking": "Teseract 프로그램이 자꾸 꺼져요.",
+	"teseract.core.keeps_breaking.hint": "저절로 다시 해 봐요. 게임은 계속해도 돼요. 계속 이러면 컴퓨터를 껐다 켜 주세요.",
+	"teseract.core.no_link": "지금은 Teseract와 이어져 있지 않아요.",
+	"teseract.core.no_link.hint": "저절로 다시 이어져요. 잠시 뒤에 다시 해 주세요.",
+	"teseract.core.unknown": "Teseract에서 뜻밖의 문제가 생겼어요.",
+	"teseract.core.unknown.hint": "다시 해 주세요. 또 그러면 게임을 껐다 켜 주세요."
+}

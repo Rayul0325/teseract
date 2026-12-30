@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "teseract.editor.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"GameRendererMixin",
+		"GuiRendererMixin",
+		"KeyboardHandlerMixin",
+		"MinecraftMixin",
+		"MouseHandlerMixin"
+	],
+	"injectors": { "defaultRequire": 1 }
+}

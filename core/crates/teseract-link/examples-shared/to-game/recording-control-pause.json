@@ -1,0 +1,8 @@
+{
+  "head": {
+    "action": "pause",
+    "by": "ai:claude-code",
+    "id": 12,
+    "type": "recording_control"
+  }
+}

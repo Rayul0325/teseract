@@ -1,0 +1,15 @@
+{
+  "head": {
+    "by": "ai:claude-code",
+    "event": "marker",
+    "marker": {
+      "color": "#ff8800",
+      "id": "00000000-0000-4000-8000-000000000040",
+      "label": "점프",
+      "tick": 40
+    },
+    "recording_id": "00000000-0000-4000-8000-000000000001",
+    "seq": 7,
+    "type": "recording"
+  }
+}

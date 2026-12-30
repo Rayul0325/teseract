@@ -1,0 +1,6 @@
+# Questions and ideas may come without the form.
+blank_issues_enabled: true
+contact_links:
+  - name: A security hole / 보안 문제
+    url: https://github.com/Rayul0325/teseract/security/advisories/new
+    about: Everybody can read issues. Please send it here instead. / 이슈는 누구나 볼 수 있어요. 여기로 알려 주세요.

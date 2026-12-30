@@ -1,0 +1,10 @@
+{
+  "head": {
+    "action": "marker",
+    "by": "ai:claude-code",
+    "color": "#ff8800",
+    "id": 16,
+    "label": "점프",
+    "type": "recording_control"
+  }
+}

@@ -1,0 +1,12 @@
+{
+	"required": false,
+	"plugin": "teseract.record.PointMixins",
+	"package": "teseract.record.land.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"LandMixin",
+		"LightEngineAccess",
+		"LightStorageAccess"
+	],
+	"injectors": { "defaultRequire": 0 }
+}

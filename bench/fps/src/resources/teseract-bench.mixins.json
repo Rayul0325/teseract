@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "teseract.bench.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": ["FrameMixin", "KeysMixin", "NoScreenMixin", "ShownMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

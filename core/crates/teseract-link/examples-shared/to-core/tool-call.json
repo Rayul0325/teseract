@@ -1,0 +1,13 @@
+{
+  "head": {
+    "args": {
+      "interpolation": "linear",
+      "t": 1.5,
+      "track_id": "00000000-0000-4000-8000-000000000050",
+      "value": 70.0
+    },
+    "id": 7,
+    "tool": "keyframe_set",
+    "type": "tool_call"
+  }
+}

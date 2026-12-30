@@ -1,0 +1,5 @@
+// Throw-away: parts that this computer's Gradle does not have. TRIAL_MAVEN is laid out like a Maven repository.
+gradle.rootProject { project ->
+	def home = new File(System.getenv('TRIAL_MAVEN'))
+	project.repositories { maven { url = home.toURI() } }
+}

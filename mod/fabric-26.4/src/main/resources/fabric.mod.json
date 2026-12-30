@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "teseract",
+	"version": "${version}",
+	"name": "Teseract",
+	"description": "Record, replay and direct cinematic cameras, by hand or with an AI.",
+	"authors": ["Rayul"],
+	"contact": {
+		"homepage": "https://github.com/Rayul0325/teseract",
+		"issues": "https://github.com/Rayul0325/teseract/issues",
+		"sources": "https://github.com/Rayul0325/teseract"
+	},
+	"license": "Apache-2.0",
+	"environment": "client",
+	"entrypoints": { "client": ["teseract.TeseractClient"] },
+	"mixins": [
+		"teseract.air.mixins.json",
+		"teseract.camera.mixins.json",
+		"teseract.core.mixins.json",
+		"teseract.editor.mixins.json",
+		"teseract.export.mixins.json",
+		"teseract.hide.mixins.json",
+		"teseract.land.mixins.json",
+		"teseract.points.mixins.json",
+		"teseract.record.mixins.json",
+		"teseract.replay.mixins.json",
+		"teseract.worker.mixins.json"
+	],
+	"depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "java": ">=25", "fabric-api": "*" },
+	"custom": { "teseract:core_version": "${core_version}" }
+}

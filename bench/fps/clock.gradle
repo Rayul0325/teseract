@@ -1,0 +1,40 @@
+// Adds the frame clock to the build of the mod without a change there. In mod/fabric-26.4:
+//   gradlew -I ../../bench/fps/clock.gradle benchClock     the clock as a mod file: build/bench/teseract-bench-clock.jar
+//   gradlew -I ../../bench/fps/clock.gradle benchLaunch    also build/bench/launch.json, which says how to start the game with and without Teseract
+gradle.rootProject { project ->
+	// A folder with parts that Gradle cannot fetch on this computer, laid out like a Maven repository.
+	def nearby = System.getenv('TESERACT_BENCH_MAVEN')
+	if (nearby) project.repositories { maven { url = new File(nearby).toURI() } }
+	project.afterEvaluate {
+		def home = project.file('../../bench/fps/src')
+		def main = project.sourceSets.main
+		def clock = project.sourceSets.create('benchclock') {
+			java.srcDirs = [new File(home, 'java')]
+			resources.srcDirs = [new File(home, 'resources')]
+			// The editor's buttons, for the hand. Without Teseract in the game nothing of that is touched.
+			compileClasspath += main.compileClasspath + main.output
+		}
+		def jar = project.tasks.register('benchClock', Jar) {
+			from clock.output
+			destinationDirectory = project.layout.buildDirectory.dir('bench')
+			archiveFileName = 'teseract-bench-clock.jar'
+		}
+		// Files, not tasks: Gradle keeps this for the next run.
+		def file = jar.flatMap { it.archiveFile }
+		// bench/accept/game.py puts the clock beside the installed mod.
+		project.tasks.matching { it.name == 'runInstalled' }.configureEach { dependsOn jar }
+		def game = main.runtimeClasspath - main.output
+		def java = project.javaToolchains.launcherFor(project.java.toolchain)
+		def output = project.layout.buildDirectory.file('bench/launch.json')
+		def config = project.file('.gradle/loom-cache/launch.cfg')
+		def ours = main.output
+		project.tasks.register('benchLaunch') {
+			dependsOn 'classes', 'configureClientLaunch', jar
+			inputs.files game
+			outputs.file output
+			doLast {
+				output.get().asFile.text = groovy.json.JsonOutput.toJson([java: java.get().executablePath.asFile.path, config: config.path, clock: file.get().asFile.path, game: game.files*.path, teseract: ours.files*.path])
+			}
+		}
+	}
+}

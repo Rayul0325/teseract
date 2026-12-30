@@ -1,0 +1,9 @@
+{
+  "body": "0600000000",
+  "head": {
+    "item": "import",
+    "more": false,
+    "stream": 1,
+    "type": "stream_data"
+  }
+}

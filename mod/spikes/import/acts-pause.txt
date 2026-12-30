@@ -1,0 +1,16 @@
+# Things go on while the recording rests.
+wait 18
+setblock 1 100 2 minecraft:gold_block
+wait 8
+setblock 2 100 2 minecraft:iron_block
+tp Tester 2 100 -7 10 10
+wait 3
+setblock 3 100 2 minecraft:emerald_block
+wait 3
+setblock 1 100 2 minecraft:air destroy
+tp Tester 3 100 -6 20 10
+wait 3
+setblock 4 100 2 minecraft:lapis_block
+wait 4
+tp Tester 4 100 -5 30 10
+say The end

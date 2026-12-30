@@ -1,0 +1,14 @@
+.dryforge
+.claude
+.DS_Store
+target
+build
+.gradle
+run
+out
+/mod/**/bin
+*.log
+*.hprof
+hs_err_*
+__pycache__
+docs/local

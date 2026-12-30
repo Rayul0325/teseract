@@ -1,0 +1,12 @@
+{
+  "head": {
+    "scene_id": "00000000-0000-4000-8000-000000000010",
+    "turn": {
+      "holder": "ai:claude-code",
+      "since": "2026-12-24T01:02:03.004Z",
+      "taken_back": false,
+      "turn_id": "00000000-0000-4000-8000-000000000030"
+    },
+    "type": "turn_changed"
+  }
+}

@@ -1,0 +1,24 @@
+{
+	"required": false,
+	"package": "teseract.hide.mixin",
+	"plugin": "teseract.hide.HideMixins",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"DispatcherMixin",
+		"EmitterMixin",
+		"EngineMixin",
+		"ExtractorMixin",
+		"GroupAccess",
+		"GroupMixin",
+		"HudMixin",
+		"LeadMixin",
+		"LevelMixin",
+		"ListenerMixin",
+		"NameMixin",
+		"ParticleMixin",
+		"PickupAccess",
+		"SidebarMixin",
+		"TickerMixin"
+	],
+	"injectors": { "defaultRequire": 0 }
+}

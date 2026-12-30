@@ -1,0 +1,22 @@
+{
+  "imgui_java": "1.92.7.1",
+  "commits": {
+    "imgui-java": "b164a88602af3e28483efbb4d85aea372010c7c5",
+    "ImGuiColorTextEdit": "e8c57994dddfb533391b3bcc02be1b7596404297",
+    "ImGuiFileDialog": "007091af18c69a2eed15cf5016951eb481a1de79",
+    "imgui": "b1bcb12a624af7509894c8e77dd47416997777fa",
+    "imgui-knobs": "8a43bf7b31c4166ec50f3a52c382c2cc66a91516",
+    "imgui-node-editor": "021aa0ea4da13fed864bafb2a92d4c5205076866",
+    "imgui_club": "a7eab6ccb9fec09f37705406a06bb3bfc09597fe",
+    "imguizmo": "a15acd87a3f3241a29ea1363ceafc680dca3a96b",
+    "imnodes": "b2ec254ce576ac3d42dfb7aef61deadbff8e7211",
+    "implot": "524f9fcd48d76c13fdf94c5ffbba8787a1ff7e39"
+  },
+  "freetype": "2.13.3",
+  "sources_sha256": "348d90d300931eb63b012b516b9aa58ddee7d7cc14bed69fea3093282f19b13a",
+  "files": [
+    { "file": "files/io/imgui/java/native-bin/libimgui-java64.dylib", "size": 11905760, "sha256": "0281a5c81bf66a7d0315f40dc5e82413639ed3800f771b72f13fc082db0a5403", "functions": 4000, "needs": "macOS 11", "made_with": "Apple clang version 21.0.0 (clang-2100.1.1.101)" },
+    { "file": "files/io/imgui/java/native-bin/imgui-java64.dll", "size": 5817344, "sha256": "5bf1faec1473e522b4bb6a9f6b75d2f5bee6817b04b8df73cd777790025ff9b4", "functions": 4000, "needs": "Windows 10", "made_with": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36248 for x64, Windows SDK 10.0.26100.0" },
+    { "file": "files/io/imgui/java/native-bin/libimgui-java64.so", "size": 7099256, "sha256": "4fd371f4282f8749e21080268c36cf5788324898d461514b977fccb9f3bcc54b", "functions": 4000, "needs": "glibc 2.17", "made_with": "zig 0.16.0" }
+  ]
+}

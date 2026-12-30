@@ -1,0 +1,18 @@
+{
+	"teseract.core.no_program": "This Teseract mod does not contain the Teseract program for this computer.",
+	"teseract.core.no_program.hint": "Teseract works on Mac, 64-bit Windows and 64-bit Linux. If you have one of these, download the mod file again.",
+	"teseract.core.cannot_write": "Teseract could not save its program on this computer.",
+	"teseract.core.cannot_write.hint": "Check that the disk has free space and that a security program is not blocking the Teseract folder. It tries again by itself.",
+	"teseract.core.cannot_run": "The Teseract program could not be started.",
+	"teseract.core.cannot_run.hint": "A security program may be blocking it. Allow Teseract there. It tries again by itself.",
+	"teseract.core.ends_at_once": "The Teseract program closes right after it starts.",
+	"teseract.core.ends_at_once.hint": "It tries again by itself. If this stays, restart the computer and start the game again.",
+	"teseract.core.does_not_answer": "The Teseract program does not answer.",
+	"teseract.core.does_not_answer.hint": "The computer may be very busy. It tries again by itself. You can keep playing.",
+	"teseract.core.keeps_breaking": "The Teseract program keeps stopping.",
+	"teseract.core.keeps_breaking.hint": "It tries again by itself. You can keep playing. If this stays, restart the computer.",
+	"teseract.core.no_link": "Teseract is not connected right now.",
+	"teseract.core.no_link.hint": "It connects again by itself. Try again in a moment.",
+	"teseract.core.unknown": "Something unexpected went wrong in Teseract.",
+	"teseract.core.unknown.hint": "Try again. If it happens again, restart the game."
+}

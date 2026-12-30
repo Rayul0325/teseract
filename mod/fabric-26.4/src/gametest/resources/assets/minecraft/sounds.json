@@ -1,0 +1,4 @@
+{
+	"music.creative": {"replace": true, "sounds": [{"name": "records/pigstep", "stream": true}]},
+	"music.game": {"replace": true, "sounds": [{"name": "records/pigstep", "stream": true}]}
+}

@@ -1,0 +1,8 @@
+{
+	"required": true,
+	"package": "teseract.test.mixin",
+	"plugin": "teseract.test.Misfit",
+	"compatibilityLevel": "JAVA_25",
+	"client": ["BlockBreaksMixin", "CornerPiecesMixin", "CreatureBreaksMixin", "BuilderMisfit", "ChatAccess", "DrawnWithMixin", "EarsMixin", "EntityMixin", "ExtractorMisfit", "FogMisfit", "FrameMixin", "GraphicsChoiceMixin", "NoWindowMixin", "NoMenuMixin", "NoCopyMixin", "LevelMisfit", "MinecraftMisfit", "WorldCopyMixin", "CutterMixin", "ChunkCopyMixin", "CodecMixin", "SlowBuildMixin", "SlowLandMixin", "SlowSearchMixin", "SlowSodiumBuildMixin", "SlowSodiumMixin", "SlowSortMixin", "SoundsAccess", "SpeakersAccess", "TableMixin", "UnhookedMixin", "ParticleGroupAccess", "ParticlesAccess", "ParticlesMisfit", "PictureMadeMixin", "QuickTicksMixin", "RecordingMixin", "WaitMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

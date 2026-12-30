@@ -1,0 +1,13 @@
+{
+  "head": {
+    "core_outdated": {
+      "error": "core_outdated",
+      "hint": "하던 일이 끝나면 저절로 새것으로 바뀌어요. 그 뒤에 다시 해 주세요.",
+      "message": "지금 도는 Teseract(0.1.0)가 새로 깐 것(0.2.0)보다 옛것이에요. 하던 일이 남아 있어 아직 바꾸지 못했어요."
+    },
+    "core_version": "0.1.0",
+    "protocol": 1,
+    "reconnect_wait_seconds": 60,
+    "type": "welcome"
+  }
+}

@@ -1,0 +1,3 @@
+#!/bin/bash
+# Throw-away: runs a command where there is no network but this computer's own (Linux). alone.sh <command> ...
+exec unshare -rn sh -c 'ip link set lo up && exec "$@"' alone "$@"

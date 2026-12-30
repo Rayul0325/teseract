@@ -1,0 +1,1 @@
+{ "required": true, "package": "teseract.hand.mixin", "compatibilityLevel": "JAVA_8", "client": ["TickMixin", "CameraMixin", "IconMixin"], "injectors": { "defaultRequire": 1 } }

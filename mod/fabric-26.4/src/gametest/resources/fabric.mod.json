@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "teseract-test",
+	"version": "0.0.0",
+	"name": "Teseract tests",
+	"environment": "client",
+	"languageAdapters": { "teseract-test": "teseract.test.InstalledSwitch" },
+	"entrypoints": {
+		"client": ["teseract.test.WorkerProbe", "teseract.test.RecordWatch", "teseract.test.SecondGame"],
+		"fabric-client-gametest": [
+			"teseract.test.InstalledTest",
+			"teseract.test.SmokeTest",
+			"teseract.test.CoreTest",
+			"teseract.test.RecordTest",
+			"teseract.test.OtherServerTest",
+			"teseract.test.RealCoreTest",
+			"teseract.test.ImportTest",
+			"teseract.test.ReplayTest",
+			"teseract.test.WatchTest",
+			"teseract.test.CameraTest",
+			"teseract.test.PreviewTest",
+			"teseract.test.ScoutTest",
+			"teseract.test.EditorTest",
+			"teseract.test.WindowsTest",
+			"teseract.test.FirstUse",
+			"teseract.test.ExportTest",
+			"teseract.test.EyesTest",
+			"teseract.test.AirTest",
+			"teseract.test.HideTest",
+			"teseract.test.LandTest",
+			"teseract.test.HarmTest",
+			"teseract.test.WorkerTest"
+		]
+	},
+	"mixins": ["teseract-test.mixins.json"]
+}

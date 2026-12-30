@@ -1,0 +1,8 @@
+{
+  "head": {
+    "action": "cancel",
+    "by": "ai:claude-code",
+    "id": 15,
+    "type": "recording_control"
+  }
+}

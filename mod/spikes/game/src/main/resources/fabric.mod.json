@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "teseract-spike",
+	"version": "0.0.0",
+	"name": "Teseract experiments",
+	"environment": "client",
+	"entrypoints": { "client": ["spike.Spike"] },
+	"mixins": ["spike.mixins.json"]
+}

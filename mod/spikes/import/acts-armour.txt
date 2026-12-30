@@ -1,0 +1,19 @@
+# Somebody in armour goes to the Nether and back, and then far away while the recording rests.
+execute in minecraft:the_nether run forceload add -16 -16 16 16
+item replace entity Tester armor.head with minecraft:golden_helmet
+item replace entity Tester armor.chest with minecraft:diamond_chestplate
+item replace entity Tester armor.legs with minecraft:iron_leggings
+item replace entity Tester armor.feet with minecraft:golden_boots
+item replace entity Tester weapon.mainhand with minecraft:diamond_sword
+item replace entity Tester weapon.offhand with minecraft:shield
+wait 4
+execute in minecraft:the_nether run fill -4 98 -4 4 105 4 minecraft:air
+execute in minecraft:the_nether run fill -4 99 -4 4 99 4 minecraft:glowstone
+wait 14
+execute in minecraft:the_nether run tp Tester 0 100 -3 0 10
+wait 6
+execute in minecraft:overworld run tp Tester 0 100 -8 0 10
+wait 22
+tp Tester 500 130 8 40 20
+wait 30
+say The end

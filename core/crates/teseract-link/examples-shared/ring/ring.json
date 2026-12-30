@@ -1,0 +1,25 @@
+{
+  "frames": [
+    {
+      "frame": 298,
+      "pixels": "1111111111111111111111111111111111111111111111111111111111111111",
+      "slot": 0
+    },
+    {
+      "frame": 299,
+      "pixels": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "slot": 1
+    }
+  ],
+  "info": {
+    "file_size": 12288,
+    "first_slot": 4096,
+    "generation": 1234567890123456,
+    "height": 2,
+    "path": "/data/link/example.frames",
+    "pixels_at": 64,
+    "slot_step": 4096,
+    "slots": 2,
+    "width": 4
+  }
+}

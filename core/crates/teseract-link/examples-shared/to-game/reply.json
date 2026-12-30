@@ -1,0 +1,10 @@
+{
+  "head": {
+    "id": 7,
+    "result": {
+      "items": [],
+      "next_cursor": null
+    },
+    "type": "reply"
+  }
+}

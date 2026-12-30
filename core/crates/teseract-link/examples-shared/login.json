@@ -1,0 +1,45 @@
+{
+  "from_java": {
+    "class_path": [
+      "/games/lib/a.jar"
+    ],
+    "game_args": [
+      "--username",
+      "Player",
+      "--version",
+      "26.4.1",
+      "--accessToken",
+      "not-a-real-one",
+      "--uuid=0",
+      "--xuid",
+      "0",
+      "--clientId",
+      "0",
+      "--gameDir",
+      "/games/one",
+      "--userType",
+      "--demo"
+    ],
+    "game_dir": "/games/one",
+    "java": "/games/java/bin/java",
+    "jvm_args": [
+      "-Xmx4G",
+      "-Dlauncher.token=not-a-real-one",
+      "-Dfile.encoding=UTF-8"
+    ],
+    "main_class": "Main"
+  },
+  "to_send": {
+    "game_args": [
+      "--version",
+      "26.4.1",
+      "--gameDir",
+      "/games/one",
+      "--demo"
+    ],
+    "jvm_args": [
+      "-Xmx4G",
+      "-Dfile.encoding=UTF-8"
+    ]
+  }
+}

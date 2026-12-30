@@ -1,0 +1,9 @@
+{
+  "head": {
+    "action": "start",
+    "by": "ai:claude-code",
+    "id": 11,
+    "name": "첫 녹화",
+    "type": "recording_control"
+  }
+}

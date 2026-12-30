@@ -1,0 +1,19 @@
+{
+	"required": false,
+	"package": "teseract.air.mixin",
+	"plugin": "teseract.air.AirMixins",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"FogMixin",
+		"GameRendererMixin",
+		"IrisNightMixin",
+		"NightMixin",
+		"RainMixin",
+		"SkyColorMixin",
+		"SkyMixin",
+		"SodiumFarMixin",
+		"SodiumFogMixin",
+		"WeatherMixin"
+	],
+	"injectors": { "defaultRequire": 0 }
+}

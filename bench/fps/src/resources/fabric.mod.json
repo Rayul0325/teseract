@@ -1,0 +1,10 @@
+{
+	"schemaVersion": 1,
+	"id": "teseract-bench-clock",
+	"version": "1",
+	"name": "Teseract bench clock",
+	"environment": "client",
+	"entrypoints": { "client": ["teseract.bench.FrameClock"] },
+	"mixins": ["teseract-bench.mixins.json"],
+	"depends": { "fabric-api": "*" }
+}

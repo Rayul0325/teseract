@@ -1,0 +1,100 @@
+// The mod as somebody has it who installed it: the finished file in the folder `mods` of a game folder of its own, Fabric API beside it, and Minecraft and
+// Fabric as a launcher starts them, without anything of the development. Nothing replaces the core: the mod takes it out of the file itself.
+//   gradlew runInstalled -PcoreDist=<folder> [-Pwindowless, with SDL_VIDEO_DRIVER=offscreen in the environment] [-Pfresh] [-PreadOnly] [-PolderCore=<program>] [-Pshaders [-PshaderPack=<file>] [-PshaderModFiles=<files>]] [-PffmpegPath=<file>]
+// `InstalledTest` plays: it records, opens the editor, and asks for previews and a video on the command line. It is one more mod, and so is the test library.
+//   -Pfresh       begins with an empty folder. Without it, this is the next start of the same installation.
+//   -PreadOnly    nobody may write into `mods`, as in some launchers.
+//   -PolderCore   a core of an older version is there already and runs, as after an update of the mod.
+//   -Pbare        only Fabric API beside the mod. Stays on the title screen until somebody ends it; everything else comes from outside. -Pbare="New World" enters the world of an earlier run. bench/bare/bare.py uses it to open the editor.
+// Elsewhere than where the mod file was made: -PmodFile=<file> in place of -PcoreDist.
+def finished = providers.gradleProperty('modFile')
+if (!providers.gradleProperty('coreDist').present && !finished.present) return
+
+def set = { String name -> providers.gradleProperty(name) }
+def bare = set('bare').present, windowless = set('windowless').present, shaders = set('shaders').present, fresh = set('fresh').present, readOnly = set('readOnly').present
+def testJar = tasks.register('installedTestJar', Jar) {
+	from sourceSets.gametest.output
+	archiveClassifier = 'gametest'
+	destinationDirectory = layout.buildDirectory.dir('installed-test')
+}
+configurations { installedApi { transitive = false } }
+dependencies { installedApi "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}" }
+def testLibrary = sourceSets.gametest.runtimeClasspath.filter { it.name.startsWith('fabric-client-gametest-api-v1') }
+
+tasks.register('runInstalled', project.ext.productionRun) {
+	dependsOn testJar
+	if (!finished.present) dependsOn 'checkShippedJar'
+	// A name like those that people have.
+	def home = layout.buildDirectory.dir('run/설치 시험').get().asFile
+	def game = new File(home, '마크 폴더'), data = new File(home, '테서렉트 folder'), folder = new File(game, 'mods')
+	runDir = game
+	// Loom would add what `jar` makes here. What counts is the folder.
+	mods.setFrom()
+	def files = project.files(finished.present ? file(finished.get()) : tasks.named('jar'), configurations.installedApi)
+	if (!bare) files.from(testJar, testLibrary)
+	if (shaders) files.from(set('shaderModFiles').present ? set('shaderModFiles').get().split(File.pathSeparator).collect { file(it) } : configurations.shaderMods)
+	inputs.files files
+	def older = set('olderCore').getOrNull(), pack = set('shaderPack').getOrNull(), ffmpeg = set('ffmpegPath').getOrElse('')
+	def tiny = file('src/gametest/shaderpack')
+	def windows = System.getProperty('os.name').startsWith('Windows')
+	jvmArgs.addAll("-Dteseract.data=$data", '-Dfile.encoding=UTF-8')
+	if (!bare) jvmArgs.addAll('-Dteseract.test.installed=true', '-Dteseract.graphics=vulkan', "-Dteseract.test.dir=$home/stand-in", "-Dteseract.test.ffmpeg=$ffmpeg",
+			"-Dteseract.test.first=$fresh", "-Dteseract.test.older=${older != null}", '-Dteseract.test.only=InstalledTest')
+	else {
+		programArgs.addAll('--username', set('player').getOrElse('TeseractTest'))
+		if (set('bare').get()) programArgs.addAll('--quickPlaySingleplayer', set('bare').get())
+	}
+	if (windowless) jvmArgs.add('-Dteseract.test.windowless=true')
+	doFirst {
+		if (windowless && System.getenv('SDL_VIDEO_DRIVER') != 'offscreen') throw new GradleException('-Pwindowless needs the environment variable SDL_VIDEO_DRIVER=offscreen')
+		def open = { File place -> if (place.exists()) place.eachFileRecurse { it.setWritable(true) }; place.setWritable(true) }
+		open(folder)
+		if (fresh) assert !home.exists() || home.deleteDir()
+		folder.deleteDir()
+		folder.mkdirs()
+		files.each { java.nio.file.Files.copy(it.toPath(), new File(folder, it.name).toPath()) }
+		if (!new File(game, 'options.txt').exists()) new File(game, 'options.txt').text = 'soundCategory_master:0.0\npauseOnLostFocus:false\n'
+		if (shaders) {
+			def packs = new File(game, 'shaderpacks')
+			for (name in ['final.vsh', 'final.fsh']) {
+				def to = new File(packs, "teseract-test/shaders/$name")
+				to.parentFile.mkdirs()
+				to.text = new File(tiny, name).text
+			}
+			if (pack != null) new File(packs, new File(pack).name).bytes = new File(pack).bytes
+			new File(game, 'config').mkdirs()
+			new File(game, 'config/iris.properties').text = "enableShaders=true\nshaderPack=${pack == null ? 'teseract-test' : new File(pack).name}\ndisableUpdateMessage=true\n"
+		}
+		if (readOnly) {
+			folder.eachFile { it.setWritable(false) }
+			// Windows knows no folder that is only for reading, but rights.
+			if (windows) assert ['icacls', folder.path, '/deny', '*S-1-1-0:(WD,AD,DC)'].execute().waitFor() == 0
+			else folder.setWritable(false)
+		}
+		if (older != null) {
+			// The one of the run before may still be there for two minutes, and there is only ever one.
+			def endpoint = new File(data, 'endpoint.json')
+			def before = endpoint.exists() ? ProcessHandle.of(new groovy.json.JsonSlurper().parse(endpoint).pid as long).orElse(null) : null
+			if (before != null) {
+				before.destroyForcibly()
+				while (before.alive) sleep 50
+			}
+			def bin = new File(data, 'bin'), program = new File(bin, windows ? 'teseract.exe' : 'teseract')
+			bin.mkdirs()
+			// A new file, as the mod does it: a Mac kills a program whose file was written over.
+			program.delete()
+			program.bytes = new File(older).bytes
+			program.setExecutable(true)
+			def version = [program.path, '--version'].execute().text.trim().split(' ').last()
+			new File(bin, 'teseract.version').text = "$version\n"
+			assert new ProcessBuilder(program.path, 'core', '--data', data.path).redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start().waitFor() == 0
+			println "The core $version is there and runs"
+		}
+	}
+	doLast {
+		if (readOnly) {
+			if (windows) ['icacls', folder.path, '/remove:d', '*S-1-1-0'].execute().waitFor()
+			else folder.setWritable(true)
+		}
+	}
+}

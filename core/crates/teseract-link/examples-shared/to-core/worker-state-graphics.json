@@ -1,0 +1,7 @@
+{
+  "head": {
+    "graphics": "vulkan",
+    "state": "ready",
+    "type": "worker_state"
+  }
+}

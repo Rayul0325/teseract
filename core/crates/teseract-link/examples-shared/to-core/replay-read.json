@@ -1,0 +1,9 @@
+{
+  "head": {
+    "credit": 33554432,
+    "recording_id": "00000000-0000-4000-8000-000000000001",
+    "stream": 1,
+    "tick": 130,
+    "type": "replay_read"
+  }
+}

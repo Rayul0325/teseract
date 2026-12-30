@@ -1,0 +1,12 @@
+{
+  "body": "09",
+  "head": {
+    "event": "own_actions",
+    "from_tick": 0,
+    "more": false,
+    "recording_id": "00000000-0000-4000-8000-000000000001",
+    "seq": 4,
+    "to_tick": 19,
+    "type": "recording"
+  }
+}

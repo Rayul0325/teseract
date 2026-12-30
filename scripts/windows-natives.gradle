@@ -1,0 +1,22 @@
+// Gets the parts of the game that only a computer with Windows asks for, so that seed-windows.sh finds them in the cache of a Mac:
+// gradlew -I ../../scripts/windows-natives.gradle fetchWindowsNatives. Which ones there are is read from the game's own list.
+import groovy.json.JsonSlurper
+
+allprojects {
+	afterEvaluate {
+		def version = findProperty('minecraft_version')
+		def list = new File(gradle.gradleUserHomeDir, "caches/fabric-loom/$version/mojang_minecraft_info.json")
+		def parts = configurations.detachedConfiguration()
+		parts.transitive = false
+		if (list.exists()) new JsonSlurper().parse(list).libraries*.name.findAll { it.contains(':natives-windows') }.each { parts.dependencies.add(dependencies.create(it)) }
+		def wanted = parts.dependencies.size(), from = list.path
+		FileCollection files = parts
+		tasks.register('fetchWindowsNatives') {
+			doLast {
+				if (wanted == 0) throw new GradleException("No parts for Windows in $from. Build the mod here once.")
+				if (files.files.size() != wanted) throw new GradleException("Only ${files.files.size()} of $wanted parts for Windows")
+				println "$wanted parts for Windows"
+			}
+		}
+	}
+}

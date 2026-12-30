@@ -1,0 +1,193 @@
+# Makes the mod file that people get, from nothing but this repository, and puts it into a DRAFT of a release. Only a person can
+# publish the draft, on the page of the releases.
+#
+# By hand: Actions > Release > Run workflow, with the name of the tag. The tag itself comes into being when the draft is
+# published. Or push the tag.
+#
+# The programs are built by the same script as on the computers of the maker (scripts/remote/build-core.sh). Whoever wants to know
+# that a file comes from here: gh attestation verify <file> -R <this repository>
+#
+# Nothing is cached, see build.yml. The jobs that build may only read. The last one may write, and runs nothing of ours.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release, such as v0.1.0-beta.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+cache-mode: none
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/build.yml
+    permissions:
+      contents: read
+
+  sources:
+    name: Sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.look.outputs.tag }}
+      tree: ${{ steps.look.outputs.tree }}
+      rust: ${{ steps.look.outputs.rust }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag fits the version, and what the sources are
+        id: look
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          version=$(sed -n 's/^version=//p' mod/fabric-26.4/gradle.properties)
+          [[ $TAG =~ ^v([0-9]+\.[0-9]+\.[0-9]+)(-[0-9A-Za-z.]+)?$ && ${BASH_REMATCH[1]} == "$version" ]] || { echo "::error::The tag has to be v$version or v$version-something"; exit 1; }
+          tree=$(scripts/build-core.sh --tree)
+          [[ $tree =~ ^[0-9a-f]{64}$ ]]
+          { echo "tag=$TAG"; echo "tree=$tree"; echo "rust=$(sed -n 's/^rust=//p' scripts/build-core.sh)"; } | tee -a "$GITHUB_OUTPUT"
+
+  core:
+    name: Core for ${{ matrix.target }}
+    needs: sources
+    strategy:
+      matrix:
+        include:
+          - { target: macos-arm64, system: macos-26 }
+          # A real Mac with a chip of Intel, so that this program is started, too.
+          - { target: macos-x86_64, system: macos-26-intel }
+          - { target: windows-x86_64, system: windows-2025 }
+          - { target: linux-x86_64, system: ubuntu-24.04 }
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lists of packages, for the headers of musl
+        if: matrix.target == 'linux-x86_64'
+        run: sudo apt-get update
+      - name: Build
+        env:
+          TESERACT_RUST_VERSION: ${{ needs.sources.outputs.rust }}
+          TREE: ${{ needs.sources.outputs.tree }}
+          TARGET: ${{ matrix.target }}
+        run: sh scripts/remote/build-core.sh "$TARGET" "$TREE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.target }}
+          path: core/target/dist/${{ matrix.target }}
+          if-no-files-found: error
+          retention-days: 7
+
+  mod:
+    name: Mod file
+    needs: [sources, core]
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Take the compiler and Java 25
+        env:
+          RUST: ${{ needs.sources.outputs.rust }}
+        run: |
+          rustup toolchain install "$RUST" --profile minimal --no-self-update
+          echo "RUSTUP_TOOLCHAIN=$RUST" >> "$GITHUB_ENV"
+          echo "JAVA_HOME=${JAVA_HOME_25_arm64:?there is no Java 25 here}" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "{macos,windows,linux}-*"
+          path: build/core-dist
+      - name: All four are made from these sources, and their list
+        run: |
+          scripts/build-core.sh --check
+          scripts/build-core.sh
+      - name: Pack them into the mod, look at the finished file, and start the core that is in it
+        working-directory: mod/fabric-26.4
+        run: ./gradlew clean jar checkShippedJar runShippedCore -PcoreDist=../../build/core-dist --no-daemon --console=plain
+      - name: Collect what people get
+        run: |
+          version=$(sed -n 's/^version=//p' mod/fabric-26.4/gradle.properties)
+          name=$(sed -n "s/^rootProject.name = '\(.*\)'/\1/p" mod/fabric-26.4/settings.gradle)
+          mkdir build/release
+          cp "mod/fabric-26.4/build/libs/$name-$version.jar" build/release/
+          cp mod/fabric-26.4/build/shipped-jar.txt build/core-dist/manifest.json build/release/
+          cd build/release
+          shasum -a 256 "$name-$version.jar" | tee SHA256SUMS
+      # Only our own files, never the folders of Gradle: the game is in there.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: build/release
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    name: Draft of the release
+    needs: [checks, sources, mod]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # the draft
+      id-token: write # the signature that says where the file was built
+      attestations: write # the place where GitHub keeps it
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - name: Nothing was damaged on the way
+        working-directory: release
+        run: sha256sum --check --strict SHA256SUMS
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: release/*.jar
+      - name: Draft
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.sources.outputs.tag }}
+        run: |
+          jar=$(ls ./*.jar)
+          {
+            echo "SHA-256 of \`${jar#./}\`:"
+            echo
+            echo '```'
+            cut -d' ' -f1 SHA256SUMS
+            echo '```'
+            echo
+            echo "GitHub built this file from [these sources]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA) in [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). To check that yourself:"
+            echo
+            echo '```'
+            echo "gh attestation verify ${jar#./} -R $GITHUB_REPOSITORY"
+            echo '```'
+          } > ../notes.md
+          # A tag that is already there has to mean these sources. If there is none, publishing the draft makes it.
+          tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" --jq '.[].ref')
+          if grep -qxF "refs/tags/$TAG" <<< "$tags"; then
+            there=$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$TAG" --jq .sha)
+            [ "$there" = "$GITHUB_SHA" ] || { echo "::error::The tag $TAG belongs to $there, not to $GITHUB_SHA"; exit 1; }
+          fi
+          # Always a draft: a person looks at it and publishes it.
+          gh release create "$TAG" --draft --prerelease --target "$GITHUB_SHA" --title "Teseract ${TAG#v}" --notes-file ../notes.md "$jar" SHA256SUMS shipped-jar.txt manifest.json

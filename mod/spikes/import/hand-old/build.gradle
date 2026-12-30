@@ -1,0 +1,36 @@
+// Throw-away: the hand for versions whose names are hidden. gradlew jar -Pmc=1.21.1
+plugins { id 'net.fabricmc.fabric-loom-remap' version '1.20.2' }
+def mc = providers.gradleProperty('mc').get()
+def parts = mc.split('\\.').collect { it as int }
+def old = parts[1] < 17
+base { archivesName = "hand-$mc" }
+dependencies {
+	minecraft "com.mojang:minecraft:$mc"
+	mappings loom.officialMojangMappings()
+	modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+}
+// The few words that differ.
+def words = [:]
+if (parts[1] < 20) words['button.getX()'] = 'button.x'
+if (parts[1] < 20) words['button.getY()'] = 'button.y'
+if (old) words['Screenshot.takeScreenshot(game.getMainRenderTarget())'] = 'Screenshot.takeScreenshot(game.getWindow().getWidth(), game.getWindow().getHeight(), game.getMainRenderTarget())'
+if (parts[1] < 19) words['game.player.connection.sendCommand(text)'] = 'game.player.chat("/" + text)'
+// 1.21.5 and 1.21.9 changed more: pictures come later, and what is pressed comes in one parcel.
+if (parts[1] == 21 && parts.size() > 2 && parts[2] >= 9) {
+	words['try (NativeImage image = Screenshot.takeScreenshot(game.getMainRenderTarget())) { image.writeToFile(file); }'] =
+		'Screenshot.takeScreenshot(game.getMainRenderTarget(), image -> { try (NativeImage one = image) { one.writeToFile(file); } catch (java.io.IOException e) { throw new IllegalStateException(e); } });'
+	words['game.keyboardHandler.keyPress(game.getWindow().getWindow(), key, 0, 1, 0);'] = 'game.keyboardHandler.keyPress(game.getWindow().handle(), 1, new net.minecraft.client.input.KeyEvent(key, 0, 0));'
+	words['game.keyboardHandler.keyPress(game.getWindow().getWindow(), key, 0, 0, 0);'] = 'game.keyboardHandler.keyPress(game.getWindow().handle(), 0, new net.minecraft.client.input.KeyEvent(key, 0, 0));'
+	words['game.screen.mouseClicked(x, y, 0)'] = 'game.screen.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(0, 0)), false)'
+	words['game.screen.mouseReleased(x, y, 0)'] = 'game.screen.mouseReleased(new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(0, 0)))'
+	words['game.screen.charTyped(one, 0)'] = 'game.screen.charTyped(new net.minecraft.client.input.CharacterEvent(one, 0))'
+	words['game.player.absMoveTo('] = 'game.player.absSnapTo('
+}
+def changed = tasks.register('words', Copy) {
+	inputs.property 'words', words
+	from 'src/main/java'
+	into layout.buildDirectory.dir("words-$mc")
+	filter { line -> words.each { a, b -> line = line.replace(a, b) }; line }
+}
+sourceSets.main.java.srcDirs = [changed]
+tasks.withType(JavaCompile).configureEach { options.release = old ? 8 : parts[1] < 21 ? 17 : 21; options.encoding = 'UTF-8' }

@@ -1,0 +1,82 @@
+[
+  {
+    "entities": [
+      {
+        "eye_height": 1.74,
+        "head_yaw": 95.5,
+        "height": 1.95,
+        "kind": "mob",
+        "name": "Zombie",
+        "pitch": 0.1,
+        "pos": [
+          1.5,
+          64.0,
+          -3.25
+        ],
+        "type": "minecraft:zombie",
+        "uuid": "00000000-0000-4000-8000-000000000061",
+        "yaw": 90.0
+      },
+      {
+        "eye_height": 1.74,
+        "head_yaw": 95.5,
+        "height": 1.95,
+        "kind": "player",
+        "name": "친구😀",
+        "pitch": 0.1,
+        "pos": [
+          1.5,
+          64.0,
+          -3.25
+        ],
+        "type": "minecraft:player",
+        "uuid": "00000000-0000-4000-8000-000000000062",
+        "yaw": 90.0
+      }
+    ],
+    "recorder": {
+      "eye_pos": [
+        0.0,
+        65.62,
+        0.0
+      ],
+      "pitch": 12.5,
+      "uuid": "00000000-0000-4000-8000-000000000060",
+      "yaw": -45.0
+    },
+    "tick": 40,
+    "world": {
+      "dimension": "minecraft:overworld",
+      "time_of_day": 23999,
+      "weather": "clear"
+    }
+  },
+  {
+    "block": "minecraft:air",
+    "pos": [
+      -1,
+      63,
+      300
+    ],
+    "tick": 40
+  },
+  {
+    "entities": [],
+    "recorder": {
+      "eye_pos": [
+        0.0,
+        65.62,
+        0.0
+      ],
+      "pitch": 12.5,
+      "uuid": "00000000-0000-4000-8000-000000000060",
+      "yaw": -45.0
+    },
+    "tick": 41,
+    "world": {
+      "dimension": "minecraft:overworld",
+      "time_of_day": 23999,
+      "weather": "thunder"
+    }
+  }
+]

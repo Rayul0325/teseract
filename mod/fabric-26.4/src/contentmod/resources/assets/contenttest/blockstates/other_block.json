@@ -1,0 +1,7 @@
+{
+	"variants": {
+		"": {
+			"model": "contenttest:block/other_block"
+		}
+	}
+}

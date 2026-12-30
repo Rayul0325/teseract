@@ -1,0 +1,672 @@
+{
+ "made_for": {
+  "rust": "1.100.1",
+  "zstd": "1.6.0",
+  "imgui": "1.92.7.1"
+ },
+ "credits": [
+  "Portions of this software are copyright © 2024 The FreeType Project (www.freetype.org).  All rights reserved."
+ ],
+ "our_own_files": [],
+ "ko": {
+  "LicenseRef-Microsoft-Distributable-Code": "Visual Studio 이용 조건의 \"배포 가능한 코드\""
+ },
+ "parts": [
+  {
+   "name": "Zstandard",
+   "version": "1.6.0",
+   "where": "the core",
+   "ko": "코어. 크레이트 zstd-sys 안의 C 코드",
+   "license": "BSD-3-Clause",
+   "url": "https://github.com/facebook/zstd",
+   "texts": [
+    {
+     "crate": "zstd-sys",
+     "file": "zstd/LICENSE"
+    }
+   ]
+  },
+  {
+   "name": "Rust standard library",
+   "version": "1.100.1",
+   "where": "the core",
+   "ko": "코어. crossbeam과 backtrace에서 온 부분 포함",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://github.com/rust-lang/rust/tree/1.100.1/library",
+   "note": [
+    "With parts of crossbeam (channels) and backtrace-rs."
+   ],
+   "texts": [
+    {
+     "file": "rust/std.txt",
+     "from": "https://raw.githubusercontent.com/rust-lang/rust/1.100.1/LICENSE-MIT"
+    },
+    {
+     "file": "rust/copyright.txt",
+     "from": "https://raw.githubusercontent.com/rust-lang/rust/1.100.1/COPYRIGHT"
+    },
+    {
+     "file": "rust/crossbeam.txt",
+     "from": "https://raw.githubusercontent.com/crossbeam-rs/crossbeam/master/LICENSE-MIT"
+    },
+    {
+     "file": "rust/backtrace.txt",
+     "from": "https://raw.githubusercontent.com/rust-lang/backtrace-rs/d902726a1dcdc1e1c66f73d1162181b5423c645b/LICENSE-MIT"
+    }
+   ]
+  },
+  {
+   "name": "Unicode tables of the Rust standard library",
+   "version": "1.100.1",
+   "where": "the core",
+   "ko": "코어. Rust 표준 라이브러리 안의 유니코드 표",
+   "license": "Unicode-3.0",
+   "url": "https://www.unicode.org/license.txt",
+   "note": [
+    "Copyright 1991-2024 Unicode, Inc."
+   ],
+   "texts": [
+    {
+     "file": "rust/unicode.txt",
+     "from": "https://raw.githubusercontent.com/rust-lang/rust/1.100.1/LICENSES/Unicode-3.0.txt"
+    }
+   ]
+  },
+  {
+   "name": "compiler-builtins and its libm",
+   "version": "1.100.1",
+   "where": "the core",
+   "ko": "코어. Rust 컴파일러가 넣는 기본 계산",
+   "license": "MIT AND Apache-2.0 WITH LLVM-exception",
+   "url": "https://github.com/rust-lang/compiler-builtins",
+   "texts": [
+    {
+     "file": "rust/compiler-builtins.txt",
+     "from": "https://raw.githubusercontent.com/rust-lang/rust/1.100.1/library/compiler-builtins/LICENSE.txt"
+    },
+    {
+     "file": "rust/compiler-builtins-libm.txt",
+     "from": "https://raw.githubusercontent.com/rust-lang/rust/1.100.1/library/compiler-builtins/libm/LICENSE.txt"
+    }
+   ]
+  },
+  {
+   "name": "addr2line (in the Rust standard library)",
+   "version": "0.27.1",
+   "where": "the core for macos-arm64, macos-x86_64, linux-x86_64",
+   "ko": "맥과 리눅스 코어. Rust 표준 라이브러리 안",
+   "license": "Apache-2.0 OR MIT",
+   "url": "https://crates.io/crates/addr2line/0.27.1",
+   "texts": [
+    {
+     "file": "rust/addr2line.txt",
+     "from": "https://static.crates.io/crates/addr2line/addr2line-0.27.1.crate!addr2line-0.27.1/LICENSE-MIT"
+    }
+   ]
+  },
+  {
+   "name": "adler2 (in the Rust standard library)",
+   "version": "2.0.1",
+   "where": "the core for macos-arm64, macos-x86_64, linux-x86_64",
+   "ko": "맥과 리눅스 코어. Rust 표준 라이브러리 안",
+   "license": "0BSD OR MIT OR Apache-2.0",
+   "url": "https://crates.io/crates/adler2/2.0.1",
+   "texts": [
+    {
+     "file": "rust/adler2.txt",
+     "from": "https://static.crates.io/crates/adler2/adler2-2.0.1.crate!adler2-2.0.1/LICENSE-MIT"
+    }
+   ],
+   "authors": [
+    "Jonas Schievink",
+    "oyvindln"
+   ]
+  },
+  {
+   "name": "cfg-if (in the Rust standard library)",
+   "version": "1.0.4",
+   "where": "the core",
+   "ko": "코어. Rust 표준 라이브러리 안",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://crates.io/crates/cfg-if/1.0.4",
+   "texts": [
+    {
+     "file": "rust/cfg-if.txt",
+     "from": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.4.crate!cfg-if-1.0.4/LICENSE-MIT"
+    }
+   ]
+  },
+  {
+   "name": "gimli (in the Rust standard library)",
+   "version": "0.34.0",
+   "where": "the core for macos-arm64, macos-x86_64, linux-x86_64",
+   "ko": "맥과 리눅스 코어. Rust 표준 라이브러리 안",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://crates.io/crates/gimli/0.34.0",
+   "texts": [
+    {
+     "file": "rust/gimli.txt",
+     "from": "https://static.crates.io/crates/gimli/gimli-0.34.0.crate!gimli-0.34.0/LICENSE-MIT"
+    }
+   ]
+  },
+  {
+   "name": "hashbrown (in the Rust standard library)",
+   "version": "0.17.1",
+   "where": "the core",
+   "ko": "코어. Rust 표준 라이브러리 안",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://crates.io/crates/hashbrown/0.17.1",
+   "texts": [
+    {
+     "file": "rust/hashbrown.txt",
+     "from": "https://static.crates.io/crates/hashbrown/hashbrown-0.17.1.crate!hashbrown-0.17.1/LICENSE-MIT"
+    }
+   ]
+  },
+  {
+   "name": "libc (in the Rust standard library)",
+   "version": "0.2.189",
+   "where": "the core for macos-arm64, macos-x86_64, linux-x86_64",
+   "ko": "맥과 리눅스 코어. Rust 표준 라이브러리 안",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://crates.io/crates/libc/0.2.189",
+   "texts": [
+    {
+     "file": "rust/libc.txt",
+     "from": "https://static.crates.io/crates/libc/libc-0.2.189.crate!libc-0.2.189/LICENSE-MIT"
+    }
+   ]
+  },
+  {
+   "name": "memchr (in the Rust standard library)",
+   "version": "2.8.3",
+   "where": "the core for macos-arm64, macos-x86_64, linux-x86_64",
+   "ko": "맥과 리눅스 코어. Rust 표준 라이브러리 안",
+   "license": "Unlicense OR MIT",
+   "url": "https://crates.io/crates/memchr/2.8.3",
+   "texts": [
+    {
+     "file": "rust/memchr.txt",
+     "from": "https://static.crates.io/crates/memchr/memchr-2.8.3.crate!memchr-2.8.3/LICENSE-MIT"
+    }
+   ]
+  },
+  {
+   "name": "miniz_oxide (in the Rust standard library)",
+   "version": "0.9.1",
+   "where": "the core for macos-arm64, macos-x86_64, linux-x86_64",
+   "ko": "맥과 리눅스 코어. Rust 표준 라이브러리 안",
+   "license": "MIT OR Zlib OR Apache-2.0",
+   "url": "https://crates.io/crates/miniz_oxide/0.9.1",
+   "texts": [
+    {
+     "file": "rust/miniz_oxide.txt",
+     "from": "https://static.crates.io/crates/miniz_oxide/miniz_oxide-0.9.1.crate!miniz_oxide-0.9.1/LICENSE-MIT.md"
+    }
+   ]
+  },
+  {
+   "name": "object (in the Rust standard library)",
+   "version": "0.39.1",
+   "where": "the core for macos-arm64, macos-x86_64, linux-x86_64",
+   "ko": "맥과 리눅스 코어. Rust 표준 라이브러리 안",
+   "license": "Apache-2.0 OR MIT",
+   "url": "https://crates.io/crates/object/0.39.1",
+   "texts": [
+    {
+     "file": "rust/object.txt",
+     "from": "https://static.crates.io/crates/object/object-0.39.1.crate!object-0.39.1/LICENSE-MIT"
+    }
+   ]
+  },
+  {
+   "name": "rustc-demangle (in the Rust standard library)",
+   "version": "0.1.28",
+   "where": "the core",
+   "ko": "코어. Rust 표준 라이브러리 안",
+   "license": "MIT OR Apache-2.0",
+   "url": "https://crates.io/crates/rustc-demangle/0.1.28",
+   "texts": [
+    {
+     "file": "rust/rustc-demangle.txt",
+     "from": "https://static.crates.io/crates/rustc-demangle/rustc-demangle-0.1.28.crate!rustc-demangle-0.1.28/LICENSE-MIT"
+    }
+   ]
+  },
+  {
+   "name": "LLVM libunwind and start files",
+   "version": "",
+   "where": "the core for linux-x86_64",
+   "ko": "리눅스 코어",
+   "license": "Apache-2.0 WITH LLVM-exception",
+   "url": "https://github.com/rust-lang/llvm-project/tree/0a5579eb649d3634a9c30ac873300cc2944fa070",
+   "texts": [
+    {
+     "file": "llvm/libunwind.txt",
+     "from": "https://raw.githubusercontent.com/rust-lang/llvm-project/0a5579eb649d3634a9c30ac873300cc2944fa070/libunwind/LICENSE.TXT"
+    },
+    {
+     "file": "llvm/compiler-rt.txt",
+     "from": "https://raw.githubusercontent.com/rust-lang/llvm-project/0a5579eb649d3634a9c30ac873300cc2944fa070/compiler-rt/LICENSE.TXT"
+    }
+   ]
+  },
+  {
+   "name": "musl",
+   "version": "1.2.5",
+   "where": "the core for linux-x86_64",
+   "ko": "리눅스 코어",
+   "license": "MIT",
+   "url": "https://musl.libc.org",
+   "note": [
+    "The C library of the program for Linux, as Rust 1.100.1 brings it."
+   ],
+   "texts": [
+    {
+     "file": "musl/COPYRIGHT.txt",
+     "from": "https://deb.debian.org/debian/pool/main/m/musl/musl_1.2.5.orig.tar.gz!musl-1.2.5/COPYRIGHT"
+    }
+   ]
+  },
+  {
+   "name": "Microsoft C runtime",
+   "version": "",
+   "where": "the core for windows-x86_64, the editor's native file for Windows",
+   "ko": "윈도우 코어와 편집기의 윈도우용 네이티브 파일. 이용 조건이 따로 적을 글을 요구하지 않는다",
+   "license": "LicenseRef-Microsoft-Distributable-Code",
+   "url": "https://aka.ms/VisualStudioLicenses",
+   "note": [
+    "Parts of the C runtime of Microsoft Visual C++ and of the Universal C Runtime, Copyright (c) Microsoft Corporation.",
+    "Linked into them as \"Distributable Code\" of the terms of Microsoft Visual Studio Community 2026 (last updated",
+    "October 1, 2025). They ask for no text of a licence. They do ask that whoever passes these parts on, or uses them, protects them",
+    "at least as much as those terms do: use them only as part of those files, and do not take them out of them."
+   ],
+   "texts": []
+  },
+  {
+   "name": "imgui-java",
+   "version": "1.92.7.1",
+   "where": "the editor",
+   "ko": "편집기",
+   "license": "MIT",
+   "url": "https://github.com/SpaiR/imgui-java/tree/v1.92.7.1",
+   "jars": [
+    "META-INF/jars/imgui-java-binding-1.92.7.1.jar"
+   ],
+   "texts": [
+    {
+     "file": "imgui/imgui-java.txt",
+     "from": "https://raw.githubusercontent.com/SpaiR/imgui-java/v1.92.7.1/LICENSE"
+    }
+   ],
+   "manifest": "mod/fabric-26.4/imgui/manifest.json",
+   "note": [
+    "The native files are built from its source by scripts/build-imgui.sh. Changed: arrays of a length that only GCC and Clang allow",
+    "are vectors."
+   ]
+  },
+  {
+   "name": "JNI header of Android",
+   "version": "16.0.0_r1",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일. 자바와 잇는 작은 함수들",
+   "license": "Apache-2.0",
+   "url": "https://android.googlesource.com/platform/libnativehelper/+/refs/tags/android-16.0.0_r1",
+   "texts": [
+    {
+     "file": "android/jni.txt",
+     "from": "https://android.googlesource.com/platform/libnativehelper/+/refs/tags/android-16.0.0_r1/include_jni/jni.h?format=TEXT",
+     "between": [
+      "Copyright (C) 2006",
+      "limitations under the License."
+     ]
+    },
+    {
+     "file": "rust/apache-2.0.txt",
+     "from": "https://raw.githubusercontent.com/rust-lang/rust/1.100.1/LICENSE-APACHE"
+    }
+   ]
+  },
+  {
+   "name": "Dear ImGui",
+   "version": "1.92.7",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일",
+   "license": "MIT",
+   "url": "https://github.com/ocornut/imgui/tree/b1bcb12a624af7509894c8e77dd47416997777fa",
+   "texts": [
+    {
+     "file": "imgui/imgui.txt",
+     "from": "https://raw.githubusercontent.com/ocornut/imgui/b1bcb12a624af7509894c8e77dd47416997777fa/LICENSE.txt"
+    }
+   ]
+  },
+  {
+   "name": "stb_truetype, stb_rect_pack, stb_textedit",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일. Dear ImGui와 FreeType 안",
+   "license": "MIT OR Unlicense",
+   "url": "https://github.com/nothings/stb",
+   "note": [
+    "Slightly changed by Dear ImGui. FreeType reads kerning with code adapted from stb_truetype."
+   ],
+   "texts": [
+    {
+     "file": "imgui/stb.txt",
+     "from": "https://raw.githubusercontent.com/ocornut/imgui/b1bcb12a624af7509894c8e77dd47416997777fa/imstb_truetype.h",
+     "between": [
+      "ALTERNATIVE A - MIT License",
+      "SOFTWARE."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ProggyClean and ProggyForever",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일. Dear ImGui에 든 기본 글꼴",
+   "license": "MIT",
+   "url": "https://github.com/bluescan/proggyfonts",
+   "note": [
+    "The fonts that Dear ImGui brings. The second one: https://github.com/ocornut/proggyforever"
+   ],
+   "texts": [
+    {
+     "file": "imgui/proggy-clean.txt",
+     "from": "https://raw.githubusercontent.com/bluescan/proggyfonts/master/LICENSE"
+    },
+    {
+     "file": "imgui/proggy-forever.txt",
+     "from": "https://raw.githubusercontent.com/ocornut/proggyforever/HEAD/LICENSE.txt"
+    }
+   ]
+  },
+  {
+   "name": "Lists of Joyo and Jinmeiyo Kanji",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일. Dear ImGui에 든 한자 목록",
+   "license": "CC-BY-4.0",
+   "url": "https://github.com/vaiorabbit/everyday_use_kanji",
+   "note": [
+    "By the Agency for Cultural Affairs (https://www.bunka.go.jp) and the Ministry of Justice (http://www.moj.go.jp) of Japan.",
+    "Dear ImGui changed them into a table of distances between code points."
+   ],
+   "texts": [
+    {
+     "file": "imgui/cc-by-4.0.txt",
+     "from": "https://creativecommons.org/licenses/by/4.0/legalcode.txt"
+    }
+   ]
+  },
+  {
+   "name": "ImPlot",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일",
+   "license": "MIT",
+   "url": "https://github.com/epezent/implot/tree/524f9fcd48d76c13fdf94c5ffbba8787a1ff7e39",
+   "texts": [
+    {
+     "file": "imgui/implot.txt",
+     "from": "https://raw.githubusercontent.com/epezent/implot/524f9fcd48d76c13fdf94c5ffbba8787a1ff7e39/LICENSE"
+    }
+   ]
+  },
+  {
+   "name": "imnodes",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일",
+   "license": "MIT",
+   "url": "https://github.com/Nelarius/imnodes/tree/b2ec254ce576ac3d42dfb7aef61deadbff8e7211",
+   "texts": [
+    {
+     "file": "imgui/imnodes.txt",
+     "from": "https://raw.githubusercontent.com/Nelarius/imnodes/b2ec254ce576ac3d42dfb7aef61deadbff8e7211/LICENSE.md"
+    }
+   ]
+  },
+  {
+   "name": "ImGuizmo",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일",
+   "license": "MIT",
+   "url": "https://github.com/CedricGuillemet/ImGuizmo/tree/a15acd87a3f3241a29ea1363ceafc680dca3a96b",
+   "texts": [
+    {
+     "file": "imgui/imguizmo.txt",
+     "from": "https://raw.githubusercontent.com/CedricGuillemet/ImGuizmo/a15acd87a3f3241a29ea1363ceafc680dca3a96b/LICENSE"
+    }
+   ]
+  },
+  {
+   "name": "ImGuiColorTextEdit",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일",
+   "license": "MIT",
+   "url": "https://github.com/goossens/ImGuiColorTextEdit/tree/e8c57994dddfb533391b3bcc02be1b7596404297",
+   "texts": [
+    {
+     "file": "imgui/imguicolortextedit.txt",
+     "from": "https://raw.githubusercontent.com/goossens/ImGuiColorTextEdit/e8c57994dddfb533391b3bcc02be1b7596404297/LICENSE"
+    }
+   ]
+  },
+  {
+   "name": "imgui-node-editor",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일",
+   "license": "MIT",
+   "url": "https://github.com/thedmd/imgui-node-editor/tree/021aa0ea4da13fed864bafb2a92d4c5205076866",
+   "texts": [
+    {
+     "file": "imgui/imgui-node-editor.txt",
+     "from": "https://raw.githubusercontent.com/thedmd/imgui-node-editor/021aa0ea4da13fed864bafb2a92d4c5205076866/LICENSE"
+    }
+   ]
+  },
+  {
+   "name": "imgui_club (memory editor)",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일",
+   "license": "MIT",
+   "url": "https://github.com/ocornut/imgui_club/tree/a7eab6ccb9fec09f37705406a06bb3bfc09597fe",
+   "texts": [
+    {
+     "file": "imgui/imgui_club.txt",
+     "from": "https://raw.githubusercontent.com/ocornut/imgui_club/a7eab6ccb9fec09f37705406a06bb3bfc09597fe/LICENSE.txt"
+    }
+   ]
+  },
+  {
+   "name": "imgui-knobs",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일",
+   "license": "MIT",
+   "url": "https://github.com/altschuler/imgui-knobs/tree/8a43bf7b31c4166ec50f3a52c382c2cc66a91516",
+   "texts": [
+    {
+     "file": "imgui/imgui-knobs.txt",
+     "from": "https://raw.githubusercontent.com/altschuler/imgui-knobs/8a43bf7b31c4166ec50f3a52c382c2cc66a91516/LICENSE"
+    }
+   ]
+  },
+  {
+   "name": "dtl",
+   "version": "",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일. ImGuiColorTextEdit 안",
+   "license": "BSD-3-Clause",
+   "url": "https://github.com/cubicdaiya/dtl",
+   "texts": [
+    {
+     "file": "imgui/dtl.txt",
+     "from": "https://raw.githubusercontent.com/goossens/ImGuiColorTextEdit/e8c57994dddfb533391b3bcc02be1b7596404297/dtl.h",
+     "between": [
+      "dtl -- Diff Template Library",
+      "POSSIBILITY OF SUCH DAMAGE."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "FreeType",
+   "version": "2.13.3",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일",
+   "license": "FTL OR GPL-2.0-or-later",
+   "url": "https://freetype.org",
+   "texts": [
+    {
+     "file": "freetype/FTL.txt",
+     "from": "https://raw.githubusercontent.com/SpaiR/imgui-java/v1.92.7.1/vendor/freetype-2.13.3.tar.gz!freetype-2.13.3/docs/FTL.TXT"
+    },
+    {
+     "file": "freetype/LICENSE.txt",
+     "from": "https://raw.githubusercontent.com/SpaiR/imgui-java/v1.92.7.1/vendor/freetype-2.13.3.tar.gz!freetype-2.13.3/LICENSE.TXT"
+    }
+   ]
+  },
+  {
+   "name": "BDF and PCF drivers of FreeType",
+   "version": "2.13.3",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일. FreeType 안",
+   "license": "MIT",
+   "url": "https://freetype.org",
+   "texts": [
+    {
+     "file": "freetype/bdf.txt",
+     "from": "https://raw.githubusercontent.com/SpaiR/imgui-java/v1.92.7.1/vendor/freetype-2.13.3.tar.gz!freetype-2.13.3/src/bdf/README"
+    },
+    {
+     "file": "freetype/pcf.txt",
+     "from": "https://raw.githubusercontent.com/SpaiR/imgui-java/v1.92.7.1/vendor/freetype-2.13.3.tar.gz!freetype-2.13.3/src/pcf/README"
+    },
+    {
+     "file": "freetype/fthash.txt",
+     "from": "https://raw.githubusercontent.com/SpaiR/imgui-java/v1.92.7.1/vendor/freetype-2.13.3.tar.gz!freetype-2.13.3/src/base/fthash.c",
+     "between": [
+      "Copyright 2000 Computing",
+      "OTHER DEALINGS IN THE SOFTWARE."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "zlib",
+   "version": "1.3",
+   "where": "the editor's native files (Dear ImGui)",
+   "ko": "편집기의 네이티브 파일. FreeType 안",
+   "license": "Zlib",
+   "url": "https://zlib.net",
+   "texts": [
+    {
+     "file": "freetype/zlib.txt",
+     "from": "https://raw.githubusercontent.com/SpaiR/imgui-java/v1.92.7.1/vendor/freetype-2.13.3.tar.gz!freetype-2.13.3/src/gzip/zlib.h",
+     "between": [
+      "Copyright (C) 1995",
+      "madler@alumni.caltech.edu"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "LLVM C++ library (libc++, libc++abi, libunwind)",
+   "version": "",
+   "where": "the editor's native file for Linux",
+   "ko": "편집기의 리눅스용 네이티브 파일",
+   "license": "Apache-2.0 WITH LLVM-exception",
+   "url": "https://libcxx.llvm.org",
+   "note": [
+    "As Zig 0.16.0 brings it."
+   ],
+   "texts": [
+    {
+     "file": "llvm/libcxx.txt",
+     "from": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-21.1.0/libcxx/LICENSE.TXT"
+    },
+    {
+     "file": "llvm/libcxxabi.txt",
+     "from": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-21.1.0/libcxxabi/LICENSE.TXT"
+    },
+    {
+     "file": "llvm/libunwind-21.txt",
+     "from": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-21.1.0/libunwind/LICENSE.TXT"
+    }
+   ]
+  },
+  {
+   "name": "Pretendard",
+   "version": "1.3.9",
+   "where": "the editor's fonts",
+   "ko": "편집기 글꼴. 고치지 않은 원본 파일",
+   "license": "OFL-1.1",
+   "url": "https://github.com/orioncactus/pretendard",
+   "files": {
+    "assets/teseract-editor/font/pretendard-regular.ttf": "6d0af5258997aec7354a6e340fc2325ba321c410ca48b3af858c8c3d6e92a324",
+    "assets/teseract-editor/font/pretendard-semibold.ttf": "5e1c548732af70873103066c16e1369b9a8a871f0b38c321a1d5bc73e43cea2d"
+   },
+   "texts": [
+    {
+     "file": "pretendard/OFL.txt",
+     "from": "https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/LICENSE"
+    }
+   ]
+  },
+  {
+   "name": "Adobe Spectrum 2 workflow icons",
+   "version": "5.0.0",
+   "where": "the signs in the editor",
+   "ko": "편집기 단추의 그림 기호",
+   "license": "Apache-2.0",
+   "url": "https://github.com/adobe/spectrum-css-workflow-icons",
+   "note": [
+    "Changed: some of them are put together as one font, a few are filled, and two are made out of others. See scripts/make-icons.py."
+   ],
+   "files": {
+    "assets/teseract-editor/font/signs.ttf": "93fd867a84e68b6ac66ffa516fc541b4eec3d14fc54721087e6368d6828a4113"
+   },
+   "texts": [
+    {
+     "file": "spectrum-icons/COPYRIGHT.txt",
+     "from": "https://raw.githubusercontent.com/adobe/spectrum-css-workflow-icons/main/COPYRIGHT"
+    },
+    {
+     "file": "spectrum-icons/LICENSE.txt",
+     "from": "https://raw.githubusercontent.com/adobe/spectrum-css-workflow-icons/main/LICENSE"
+    }
+   ]
+  },
+  {
+   "name": "Adobe Spectrum 2 design data",
+   "version": "",
+   "where": "the editor's colors and sizes",
+   "ko": "편집기의 색과 크기 값",
+   "license": "Apache-2.0",
+   "url": "https://github.com/adobe/spectrum-design-data",
+   "note": [
+    "Changed: only some values are taken over, as numbers in Java."
+   ],
+   "texts": [
+    {
+     "file": "spectrum/COPYRIGHT.txt",
+     "from": "https://raw.githubusercontent.com/adobe/spectrum-design-data/main/COPYRIGHT"
+    },
+    {
+     "file": "spectrum/LICENSE.txt",
+     "from": "https://raw.githubusercontent.com/adobe/spectrum-design-data/main/LICENSE"
+    }
+   ]
+  }
+ ]
+}

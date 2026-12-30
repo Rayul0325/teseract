@@ -1,0 +1,64 @@
+[
+  {
+    "body": "",
+    "head": {
+      "adapter": "fabric-26.4",
+      "adapter_version": "0.1.0",
+      "client_id": "00000000-0000-4000-8000-000000000071",
+      "core_version": "0.1.0",
+      "mc_version": "26.4.1",
+      "protocol_max": 1,
+      "protocol_min": 1,
+      "role": "main",
+      "type": "hello"
+    }
+  },
+  {
+    "body": "",
+    "head": {
+      "place": "world",
+      "type": "game_state",
+      "used_ms_ago": 120
+    }
+  },
+  {
+    "body": "",
+    "head": {
+      "at": "2026-12-24T01:02:03.004Z",
+      "by": "ai:claude-code",
+      "event": "started",
+      "name": "첫 녹화",
+      "recording_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 0,
+      "server_address": "localhost:25565",
+      "type": "recording",
+      "world_kind": "multiplayer"
+    }
+  },
+  {
+    "body": "00ff10",
+    "head": {
+      "event": "packets",
+      "from_tick": 0,
+      "more": false,
+      "recording_id": "00000000-0000-4000-8000-000000000001",
+      "seq": 3,
+      "to_tick": 19,
+      "type": "recording"
+    }
+  },
+  {
+    "body": "",
+    "head": {
+      "args": {
+        "interpolation": "linear",
+        "t": 1.5,
+        "track_id": "00000000-0000-4000-8000-000000000050",
+        "value": 70.0
+      },
+      "id": 7,
+      "tool": "keyframe_set",
+      "type": "tool_call"
+    }
+  }
+]

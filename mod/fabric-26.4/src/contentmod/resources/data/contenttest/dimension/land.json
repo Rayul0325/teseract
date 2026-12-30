@@ -1,0 +1,26 @@
+{
+	"type": "contenttest:land",
+	"generator": {
+		"type": "minecraft:flat",
+		"settings": {
+			"biome": "contenttest:odd",
+			"features": false,
+			"lakes": false,
+			"layers": [
+				{
+					"block": "minecraft:bedrock",
+					"height": 1
+				},
+				{
+					"block": "contenttest:marble",
+					"height": 3
+				},
+				{
+					"block": "contenttest:lamp",
+					"height": 1
+				}
+			],
+			"structure_overrides": []
+		}
+	}
+}

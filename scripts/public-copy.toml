@@ -1,0 +1,178 @@
+# For public-copy.sh: what the public copy leaves out, and what has to change because of it.
+message = "Teseract, first public beta"
+
+# Who made the first commit, and where it will be. The owner decided it: nothing but this one address, which belongs to GitHub and
+# leads to nobody's letter box, and no address at all in the files.
+name = "Rayul"
+mail = "206921773+Rayul0325@users.noreply.github.com"
+repository = "https://github.com/Rayul0325/teseract"
+
+leave_out = [
+    # Experiments that were thrown away, with what was written about them. One picture shows somebody else's shader pack.
+    "mod/spikes",
+    "docs/spikes",
+    # How the look of the editor was chosen. What was chosen is in docs/ux/decision.md.
+    "docs/ux/prototypes",
+    "docs/ux/choice.md",
+    # Notes for deciding where to publish, with long quotes from the rules of others.
+    "docs/verification/publishing-rules.md",
+    # A comparison with two other mods from their public pages. It is old, and it is a plan for us.
+    "docs/tracking/rivals.md",
+    # This script.
+    "scripts/public-copy.sh",
+    "scripts/public_copy.py",
+    "scripts/public-copy.toml",
+]
+
+# Larger than 5 MB on purpose: Dear ImGui for the three systems, which nobody can build without all three.
+large = [
+    "mod/fabric-26.4/imgui/files/io/imgui/java/native-bin/libimgui-java64.dylib",
+    "mod/fabric-26.4/imgui/files/io/imgui/java/native-bin/libimgui-java64.so",
+    "mod/fabric-26.4/imgui/files/io/imgui/java/native-bin/imgui-java64.dll",
+]
+
+# Users that tests and examples made up, and the folder that macOS makes for everybody.
+made_up_users = ["Shared", "a", "kim", "Steve", "하늘 김", "하늘 ก ש"]
+
+# Exactly these texts are harmless: two tokens that say "made-up" inside, a web address with a trick in it, and two versions.
+made_up = [
+    "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYWRlLXVwIn0.c2lnbmF0dXJl",
+    "eyJraWQiOiJtYWRlLXVwIn0.eyJ4dWlkIjoiMjUzNTQwMCJ9.c2lnbmF0dXJlLW1hZGUtdXA",
+    "http://a@textures.minecraft.net",
+    "1.92.7.1",
+    "25.0.5.1",
+]
+
+# Words that would be about something that stayed out, or that say that something is not decided yet.
+gone = [
+    'mod/spikes', 'docs/spikes', 'spikes/', 'evidence\.txt', 'prototypes/', 'choice\.md', 'publishing-rules', 'rivals\.md', 'public-copy',
+    # What the owner said stands in docs/local; here stands what was decided.
+    '(주인의|더한|한) 말: ?["“]',
+    '공개하기 전에: 연락할', 'Before it is published: how to reach', '아직 공개하지 않았다',
+]
+
+# Where people reach us. Every file has to have each of its links.
+[links]
+"SECURITY.md" = ["/security/advisories/new", "/issues"]
+"README.md" = ["/security/advisories/new", "/issues", "/releases"]
+"README.ko.md" = ["/security/advisories/new", "/issues", "/releases"]
+"mod/fabric-26.4/src/main/resources/fabric.mod.json" = ["", "/issues"]
+"core/Cargo.toml" = [""]
+
+# The one name that is meant to be seen.
+[[allow]]
+file = "core/Cargo.toml"
+line = 'authors = ["Rayul"]'
+[[allow]]
+file = "mod/fabric-26.4/src/main/resources/fabric.mod.json"
+line = '"authors": ["Rayul"],'
+
+# Whole sections, from their heading to the next one.
+[[section]]
+file = "docs/tracking/findings.md"
+heading = "공개하려면 풀어야 할 것"
+[[section]]
+file = "docs/tracking/findings.md"
+heading = "git 기록에 개인 정보가 남아 있다"
+
+# Each of these has to be there exactly once, so that nothing is mended that somebody has changed since. Nothing under core/,
+# mod/fabric-26.4, scripts and notices: those are the same in both, and so is the hash that the core carries.
+[[mend]]
+files = ["CLAUDE.md", "AGENTS.md"]
+from = "Apache-2.0이고 아직 공개하지 않았다."
+to = "Apache-2.0이고 지금은 베타다."
+[[mend]]
+files = ["CLAUDE.md", "AGENTS.md"]
+from = "│   │   ├── rivals.md                 ← 플래시백, 리플레이 모드와 견준 표와 만들 차례 제안\n"
+to = ""
+[[mend]]
+files = ["CLAUDE.md", "AGENTS.md"]
+from = "decision.md, choice.md    ← 편집기 도구와 배치를 고른 기록"
+to = "decision.md               ← 편집기 도구와 배치로 고른 것"
+[[mend]]
+files = ["CLAUDE.md", "AGENTS.md"]
+from = """
+│   │   ├── weight.md, flashback.md   ← 가벼움 재는 법, 플래시백과 견주는 법
+│   │   └── publishing-rules.md       ← 마인크래프트·모드 사이트의 규정
+│   ├── spikes/results.md             ← 처음에 해 본 다섯 고비의 실험
+"""
+to = """
+│   │   └── weight.md, flashback.md   ← 가벼움 재는 법, 플래시백과 견주는 법
+"""
+[[mend]]
+files = ["CLAUDE.md", "AGENTS.md"]
+from = """
+│   ├── fabric-26.4/AGENTS.md         ← 모드와 그 꾸러미들
+│   └── spikes/                       ← 버린 실험. 제품에 쓰지 않는다
+"""
+to = """
+│   └── fabric-26.4/AGENTS.md         ← 모드와 그 꾸러미들
+"""
+
+[[mend]]
+files = ["docs/tracking/status.md"]
+from = "2026-12-25에 `399fb35`를 보고 처음 썼고,"
+to = "2026-12-25에 처음 썼고,"
+[[mend]]
+files = ["docs/tracking/status.md"]
+from = """3. 공개를 정하면: 어디에 올릴지, 연락할 메일, 받는 곳, 만든 사람으로 적을 이름, 새 저장소로 시작하기(`findings.md`의 "git 기록에 개인 정보가 남아 있다"). Iris의 문제(`engineering-notes.md`의 "Iris와 Sodium")를 그쪽에 알릴지.
+4. 정리: 실험 코드 `mod/spikes`.
+"""
+to = """3. Iris의 문제(`engineering-notes.md`의 "Iris와 Sodium")를 그쪽에 알릴지 정한다.
+"""
+[[mend]]
+files = ["docs/tracking/status.md"]
+from = "`decisions/0014-first-release-after-three-steps.md`, 온전한 차례는 `rivals.md`)"
+to = "그다음 차례는 `decisions/0014-first-release-after-three-steps.md`)"
+
+[[mend]]
+files = ["docs/tracking/decisions/0014-first-release-after-three-steps.md"]
+from = "55가지에서 졌다(그날 처음 센 수. 지금 수는 표를 본다)([표](../rivals.md))."
+to = "55가지에서 졌다(그날 처음 센 수)."
+[[mend]]
+files = ["docs/tracking/decisions/0014-first-release-after-three-steps.md"]
+from = "- `rivals.md`의 차례대로 만든다. 1(화면"
+to = "- 이 차례대로 만든다. 1(화면"
+[[mend]]
+files = ["docs/tracking/decisions/0016-bring-in-foreign-recordings.md"]
+from = "실험은 [import.md](../../spikes/import.md)에 있다. 만들면서"
+to = "버리는 실험으로 먼저 해 보았다. 만들면서"
+
+[[mend]]
+files = ["docs/tracking/decisions/0020-a-public-beta-first.md"]
+from = "- 이 저장소의 기록에는 개인 정보가 있으므로, 공개하는 저장소는 한 커밋의 파일로 새로 시작한다.\n"
+to = "- 공개하는 저장소는 한 커밋의 파일로 새로 시작한다. 그 전의 기록은 공개하지 않는다.\n"
+[[mend]]
+files = ["docs/tracking/decisions/0020-a-public-beta-first.md"]
+from = "- *기록까지 공개하기.* 이름과 컴퓨터에 대한 것이 함께 나간다."
+to = "- *기록까지 공개하기.* 만들던 사람의 컴퓨터에 대한 것이 함께 나간다."
+
+[[mend]]
+files = ["docs/verification/first-release.md"]
+from = "배포용 모드 파일(코어 76e5f74), 셰이더"
+to = "배포용 모드 파일, 셰이더"
+[[mend]]
+files = ["docs/verification/flashback.md"]
+from = "- 잰 모드 파일은 `4505b42`로 만든 것이다. 그 뒤 `main`의 코드가"
+to = "- 그 뒤 `main`의 코드가"
+[[mend]]
+files = ["docs/verification/import.md"]
+from = " 처음의 실험과 다른 버전은 [`spikes/import.md`](../spikes/import.md)에 있다."
+to = ""
+[[mend]]
+files = ["docs/verification/import.md"]
+from = " 찍는 법은 `mod/spikes/import/pair.sh`에 있다."
+to = " 두 모드를 한 게임에 깔고 같은 시간을 함께 녹화하면 된다."
+
+[[mend]]
+files = ["docs/ux/decision.md"]
+from = "- 주인은 `docs/ux/prototypes/`의 사진 8장과 영상 2개를 본 뒤 골랐다. 비교한 내용은 `choice.md`에 있다.\n"
+to = "- 주인은 시안의 사진 8장과 영상 2개를 본 뒤 골랐다.\n"
+[[mend]]
+files = ["docs/ux/for-the-editor.md"]
+from = "`decision.md`에, 고를 때 보여 준 사진은 `prototypes/`에 있다. 시안 코드는"
+to = "`decision.md`에 있다. 시안 코드는"
+[[mend]]
+files = ["docs/ux/references.md"]
+from = "편집기 시안(`choice.md`)을 만들기"
+to = "편집기 시안을 만들기"
